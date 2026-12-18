@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: The Planetary Blind-Spot Observatory — An Evidence-to-Claim Audit Kit
+message: >-
+  Citation for the research prototype (pre-release; external review pending).
+authors:
+  - family-names: Romero Tecua
+    given-names: Guillermo
+version: 0.3.0-consolidation
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/USERNAME/planetary-blind-spot-observatory"
+abstract: >-
+  An open, reproducible audit kit that traces how Sentinel-2 observations,
+  processing decisions and AI-mediated interpretations become claims about a
+  territory (pilot: Ajalpan, Puebla, Mexico). Internal reproduction completed;
+  independent replication and external review pending.

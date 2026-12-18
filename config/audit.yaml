@@ -1,0 +1,47 @@
+# Baseline audit configuration - Planetary Blind-Spot Observatory
+# All parameters that affect numerical results are recorded here.
+stac:
+  root: https://earth-search.aws.element84.com/v1
+  collection: sentinel-2-l2a
+
+scene_baseline: S2B_14QPF_20241128_0_L2A   # original demo scene (28 Nov 2024)
+scene_second_season: null                   # filled by pre-registered criterion (Phase B3):
+                                            # max valid-AOI fraction among scenes 2024-07-01..2024-08-31, tie-break lowest eo:cloud_cover
+
+aoi:  # exact original demo AOI (lon/lat box, EPSG:4326)
+  west: -97.14
+  south: 18.80
+  east: -97.06
+  north: 18.87
+
+ndvi:
+  formula: "(B08 - B04) / (B08 + B04)"
+  epsilon: 1.0e-9
+  thresholds: [0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55]
+  threshold_baseline: 0.40
+
+mask:
+  baseline_excluded_scl: [2, 3, 8, 9, 10]   # original demo scenario
+  scl_resampling: nearest                    # categorical layer: never interpolate
+  scenarios:
+    original:  {excluded: [2, 3, 8, 9, 10], note: "dark+shadow+clouds+cirrus excluded; saturated(1), unclassified(7), snow(11) kept valid"}
+    strict:    {excluded: [1, 2, 3, 7, 8, 9, 10, 11], note: "additionally excludes saturated, unclassified, snow/ice"}
+    clouds_only: {excluded: [3, 8, 9, 10], note: "keeps dark-area pixels (2); isolates cloud masking"}
+    nodata_aware: {excluded: [0, 1, 2, 3, 8, 9, 10, 11], note: "adds nodata(0) to strict"}
+
+aggregation:
+  cell_sizes_m: [10, 30, 300]
+  operator: mean
+  procedure_A: "aggregate (mean) then threshold"
+  procedure_B: "threshold then aggregate (mean of labels)"
+  valid_cell_rule: "cell evaluable if >=50% of its fine pixels valid; percentages use evaluable cells as denominator"
+  edge_cells: "incomplete blocks at raster edge are DROPPED and their count reported"
+  grid_offsets_px: [0, 5, 15]
+
+temporal:
+  year: 2025
+  usability_thresholds: [0.70, 0.80, 0.90]
+  window_days: 14
+  window_modes: [original_sliding, calendar]
+  calendar_start: "2025-01-01"
+  reference_grid: {cell_m: 300, crs: "EPSG:4326"}

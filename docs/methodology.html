@@ -1,0 +1,38 @@
+
+<main id="c">
+
+<p class="es">Esta página explica, de forma resumida, cómo se realizó el análisis y qué límites tiene. Los resultados numéricos completos, junto con sus denominadores y estados de evidencia, pueden consultarse en el <a href="index.html">sitio principal</a>, en <code>STATUS.md</code> y en los archivos de <code>outputs/</code>.</p>
+<p class="en">This page provides a concise account of how the analysis was conducted and what its limitations are. Full numerical results, including denominators and evidence status, are available on the <a href="index.html">main site</a>, in <code>STATUS.md</code> and in the files under <code>outputs/</code>.</p>
+
+<h2 class="es">Datos utilizados</h2><h2 class="en">Data used</h2>
+
+<p class="es">El análisis utiliza imágenes Copernicus Sentinel-2 L2A, que contienen datos de reflectancia de superficie, obtenidas mediante la API STAC de Earth Search. La escena principal es <code>S2B_14QPF_20241128_0_L2A</code>, del 28 de noviembre de 2024, con una nubosidad de escena de 7e-06 %. Para comparar otra temporada se utilizó <code>S2A_14QQF_20240716_0_L2A</code>. La revisión temporal de 2025 comprende 88 fechas y 176 ítems de las teselas 14QPF y 14QQF. El área de estudio es un rectángulo de 65.3 km² cerca de Ajalpan, Puebla.</p>
+<p class="en">The analysis uses Copernicus Sentinel-2 L2A surface-reflectance imagery, accessed through the Earth Search STAC API. The main scene is <code>S2B_14QPF_20241128_0_L2A</code>, dated 28 November 2024, with scene cloudiness of 7e-06%. A second season is represented by <code>S2A_14QQF_20240716_0_L2A</code>. The 2025 temporal review covers 88 dates and 176 items from tiles 14QPF and 14QQF. The study area is a 65.3 km² rectangle near Ajalpan, Puebla.</p>
+
+<h2 class="es">Experimento 1 — sensibilidad espacial</h2><h2 class="en">Experiment 1 — spatial sensitivity</h2>
+
+<p class="es">Primero calculé el NDVI a una resolución de 10 m, utilizando la máscara SCL [2,3,8,9,10] y los valores de reflectancia convertidos mediante DN×1e-4. Después comparé los resultados al agregarlos a rejillas de 30 m y 300 m. Para hacerlo utilicé dos procedimientos: promediar los valores de NDVI calculados a 10 m (A), o calcular el NDVI a partir de la reflectancia previamente promediada (B).</p>
+<p class="en">I first calculated NDVI at 10 m resolution, using the SCL mask [2,3,8,9,10] and reflectance values converted with DN×1e-4. I then compared the results after aggregating them to 30 m and 300 m grids. I used two procedures: averaging the NDVI values calculated at 10 m (A), or calculating NDVI from reflectance values averaged beforehand (B).</p>
+
+<p class="es">La estimación principal de la diferencia neta es de 3.3 puntos porcentuales (pp), con un intervalo de confianza del 95 % de [1.5, 5.1]. Se obtuvo mediante bootstrap por bloques espaciales, con 2,000 réplicas, semilla 42, soporte común y consistencia de extensión. La cifra anterior de 2.8 pp mezclaba denominadores distintos; se conserva únicamente como referencia histórica.</p>
+<p class="en">The primary estimate of the net difference is 3.3 percentage points (pp), with a 95% confidence interval of [1.5, 5.1]. It was obtained using spatial block bootstrap, with 2,000 replicates, seed 42, common support and consistent extent. The earlier figure of 2.8 pp mixed different denominators and is retained only as a historical reference.</p>
+
+<h2 class="es">Experimento 2 — disponibilidad temporal</h2><h2 class="en">Experiment 2 — temporal availability</h2>
+
+<p class="es">Para examinar la disponibilidad de imágenes durante 2025, utilicé dos formas de organizar el tiempo: 26 ventanas de calendario y 74 ventanas móviles de 14 días. Una ventana se considera «ciega» cuando ningún ítem disponible alcanza el umbral mínimo de fracción válida según la clasificación SCL. En el análisis principal se conserva, para cada fecha, la escena con menor nubosidad. Esta selección reproduce los números publicados. Como alternativa, también se considera el valor máximo entre los ítems disponibles para una misma fecha. Esta métrica evalúa la disponibilidad de píxeles válidos según SCL; no mide la fenología ni los ciclos de los cultivos.</p>
+<p class="en">To examine image availability during 2025, I used two ways of dividing the period: 26 calendar windows and 74 rolling 14-day windows. A window is considered "blind" when no available item reaches the minimum threshold for SCL-valid pixels. In the primary analysis, the least cloudy scene is retained for each date. This selection reproduces the published figures. As an alternative, the maximum value across items available on the same date is also considered. This metric evaluates the availability of SCL-valid pixels; it does not measure crop or vegetation phenology.</p>
+
+<h2 class="es">Módulo de interpretación por IA</h2><h2 class="en">AI interpretation module</h2>
+
+<p class="es">Preparé seis parches de 256×256 píxeles en falso color NIR→rojo, con un estiramiento entre los percentiles 2 y 98. Su identificación e integridad se documentaron mediante SHA-256 en un manifiesto. El protocolo contempla tres plantillas de consulta en dos idiomas y una rúbrica de nueve categorías. También distingue entre elementos que pueden pasar inadvertidos en la imagen y aspectos del territorio que no pueden comprenderse únicamente a partir de ella.</p>
+<p class="en">I prepared six 256×256-pixel patches in false colour NIR→red, using a 2–98 percentile stretch. Their identification and integrity were documented with SHA-256 checksums in a manifest. The protocol includes three prompt templates in two languages and a nine-category rubric. It also distinguishes between features that may go unnoticed in the image and aspects of a territory that cannot be understood from the image alone.</p>
+
+<p class="es">Esta primera prueba es exploratoria, no una evaluación formal. Recopilé seis respuestas, en lugar de las 36 previstas. La identidad y versión del modelo no quedaron determinadas, el idioma no se controló y las consultas se realizaron dentro de una misma conversación. Algunas instrucciones también se combinaron. La revisión estuvo a cargo de una sola persona, sin calcular concordancia entre evaluadores. Una ronda formal queda pendiente.</p>
+<p class="en">This first test is exploratory, not a formal evaluation. I collected six responses rather than the 36 originally planned. The model's identity and version were not established, language was not controlled, and the queries took place within a single conversation. Some instructions were also combined. Only one person reviewed the responses, and no inter-rater agreement was calculated. A formal evaluation remains pending.</p>
+
+<h2 class="es">Qué no pretende hacer este proyecto</h2><h2 class="en">What this project does not claim to do</h2>
+
+<p class="es">Este análisis no clasifica cultivos ni valida coberturas terrestres. Tampoco identifica milpas, especies, prácticas de manejo o formas de tenencia de la tierra. El umbral NDVI de 0.40 es ilustrativo y fue definido antes del análisis. No se ha realizado validación de campo. Por último, los equipos y comités descritos en documentos anteriores fueron ejercicios de simulación analítica; no constituyen revisión externa ni evaluación independiente.</p>
+<p class="en">This analysis does not classify crops or validate land cover. Nor does it identify milpa systems, species, management practices or land-tenure arrangements. The NDVI threshold of 0.40 is illustrative and was defined before the analysis. No field validation has been conducted. Finally, the teams and committees described in earlier documents were analytical simulations; they do not constitute external review or independent evaluation.</p>
+
+</main>

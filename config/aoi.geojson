@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "properties": {
+    "name": "Ajalpan demo AOI (candidate site, open-data audit only)",
+    "source": "original demo session, 2026-12-16"
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -97.14,
+          18.8
+        ],
+        [
+          -97.06,
+          18.8
+        ],
+        [
+          -97.06,
+          18.87
+        ],
+        [
+          -97.14,
+          18.87
+        ],
+        [
+          -97.14,
+          18.8
+        ]
+      ]
+    ]
+  }
+}

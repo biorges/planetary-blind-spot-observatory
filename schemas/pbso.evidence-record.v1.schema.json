@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pbso.example/schemas/pbso.evidence-record.v1.json",
+  "title": "pbso.evidence-record/v1",
+  "type": "object",
+  "required": [
+    "record_id",
+    "record_type",
+    "review_status",
+    "evidence_state"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "record_type": {
+      "enum": [
+        "observation",
+        "transformation",
+        "derived_measurement",
+        "ai_interpretation",
+        "situated_annotation",
+        "claim",
+        "open_question",
+        "speculative_interpretation"
+      ]
+    },
+    "source_ref": {
+      "type": "string"
+    },
+    "spatial_coverage": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "temporal_coverage": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "crs": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "spatial_resolution_m": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "data_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "processing_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "config_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prompt_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "input_image_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "claim_to_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "uncertainty": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "review_status": {
+      "enum": [
+        "unreviewed",
+        "under_review",
+        "externally_reviewed"
+      ]
+    },
+    "evidence_state": {
+      "enum": [
+        "displayed_in_html",
+        "reconstructed",
+        "reproduced_internally",
+        "externally_reviewed",
+        "independently_replicated",
+        "exploratory_only"
+      ]
+    },
+    "attribution": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "permission_conditions": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "data_class": {
+      "enum": [
+        "D1_open_instrumental",
+        "D2_derived_results",
+        "D3_synthetic",
+        "D4_real_situated",
+        "D5_restricted"
+      ],
+      "null": true
+    },
+    "withdrawal_status": {
+      "enum": [
+        "active",
+        "withdrawn",
+        "restricted"
+      ],
+      "null": true
+    }
+  },
+  "additionalProperties": true
+}

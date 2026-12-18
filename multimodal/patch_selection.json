@@ -1,0 +1,23 @@
+{
+  "P1_high_claim": [
+    508,
+    136
+  ],
+  "P2_low_claim": [
+    324,
+    329
+  ],
+  "P3_high_disagreement": [
+    665,
+    295
+  ],
+  "P4_transitional": [
+    340,
+    434
+  ],
+  "P5_cloud_edge": [
+    582,
+    274
+  ],
+  "P6_water_mixed": null
+}

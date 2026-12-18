@@ -1,0 +1,550 @@
+{
+ "generated": "2026-12-16",
+ "files": [
+  {
+   "path": "CITATION.cff",
+   "bytes": 198,
+   "sha256": "38ee01b65735188c"
+  },
+  {
+   "path": "LICENSE",
+   "bytes": 1102,
+   "sha256": "1f18adb66a8d8c5a"
+  },
+  {
+   "path": "README.md",
+   "bytes": 2141,
+   "sha256": "d455284b5648d511"
+  },
+  {
+   "path": "README_MP4.md",
+   "bytes": 2782,
+   "sha256": "3419907e40abeac5"
+  },
+  {
+   "path": "dates_used_2025.json",
+   "bytes": 1322,
+   "sha256": "c78e69627401eae1"
+  },
+  {
+   "path": "dedup_audit.json",
+   "bytes": 472,
+   "sha256": "e3142339f664d78c"
+  },
+  {
+   "path": "demo_v2_reference.html",
+   "bytes": 349417,
+   "sha256": "44839336820bfdda"
+  },
+  {
+   "path": "evidence_manifest.json",
+   "bytes": 1799,
+   "sha256": "aa138def01f86572"
+  },
+  {
+   "path": "html_forensic_audit.json",
+   "bytes": 2621,
+   "sha256": "2780b356c14d996b"
+  },
+  {
+   "path": "inventory_2025.json",
+   "bytes": 34080,
+   "sha256": "52de3d538507c2e9"
+  },
+  {
+   "path": "procedure_b_verification.json",
+   "bytes": 548,
+   "sha256": "6bceb3a9dc34490c"
+  },
+  {
+   "path": "pyproject.toml",
+   "bytes": 530,
+   "sha256": "2ae3d4c1997d24de"
+  },
+  {
+   "path": "reflectance_sensitivity.json",
+   "bytes": 1193,
+   "sha256": "16e620227d874ec7"
+  },
+  {
+   "path": "requirements.txt",
+   "bytes": 110,
+   "sha256": "8f4d72f4336c3f8a"
+  },
+  {
+   "path": "scene_metadata_baseline.json",
+   "bytes": 693,
+   "sha256": "d1e7c42c72660d57"
+  },
+  {
+   "path": "second_season_candidates.json",
+   "bytes": 2281,
+   "sha256": "fe505b32991e95e8"
+  },
+  {
+   "path": "stac_item_baseline.json",
+   "bytes": 28680,
+   "sha256": "a6403300b08e433e"
+  },
+  {
+   "path": "stac_item_second_season.json",
+   "bytes": 28713,
+   "sha256": "e7bbf5c0badd4d57"
+  },
+  {
+   "path": ".pytest_cache/.gitignore",
+   "bytes": 37,
+   "sha256": "3ed731b65d06150c"
+  },
+  {
+   "path": ".pytest_cache/CACHEDIR.TAG",
+   "bytes": 191,
+   "sha256": "37dc88ef9a0abedd"
+  },
+  {
+   "path": ".pytest_cache/README.md",
+   "bytes": 302,
+   "sha256": "73fd6fccdd802c41"
+  },
+  {
+   "path": ".pytest_cache/v/cache/lastfailed",
+   "bytes": 2,
+   "sha256": "44136fa355b3678a"
+  },
+  {
+   "path": ".pytest_cache/v/cache/nodeids",
+   "bytes": 1180,
+   "sha256": "7ea72400aa500e87"
+  },
+  {
+   "path": "app_v1/index.html",
+   "bytes": 29496,
+   "sha256": "6211e430dcb82765"
+  },
+  {
+   "path": "app_v1/assets/claim_10_corrected.png",
+   "bytes": 72931,
+   "sha256": "66f61cbb7d317c8f"
+  },
+  {
+   "path": "app_v1/assets/claim_300_corrected.png",
+   "bytes": 4852,
+   "sha256": "6960af9fd661fcc9"
+  },
+  {
+   "path": "app_v1/assets/claim_30_corrected.png",
+   "bytes": 20092,
+   "sha256": "642c7c1e0bebaaae"
+  },
+  {
+   "path": "app_v1/assets/disagreement_map.png",
+   "bytes": 71740,
+   "sha256": "880bcd91e795c7b4"
+  },
+  {
+   "path": "app_v1/assets/fig1_threshold_sweep.png",
+   "bytes": 74903,
+   "sha256": "2d8fed09c23e99ca"
+  },
+  {
+   "path": "app_v1/assets/fig2_temporal_inventory.png",
+   "bytes": 27490,
+   "sha256": "5c5b5dc13db9874e"
+  },
+  {
+   "path": "config/aoi.geojson",
+   "bytes": 525,
+   "sha256": "4758eeb834f96977"
+  },
+  {
+   "path": "config/audit.yaml",
+   "bytes": 2034,
+   "sha256": "3dd241f48e83d9d4"
+  },
+  {
+   "path": "demo/index.html",
+   "bytes": 349417,
+   "sha256": "44839336820bfdda"
+  },
+  {
+   "path": "docs/application_draft_EN_ES.md",
+   "bytes": 10076,
+   "sha256": "08eaf3c95ce56307"
+  },
+  {
+   "path": "docs/committee_MP4.md",
+   "bytes": 5161,
+   "sha256": "2412af8bda44679e"
+  },
+  {
+   "path": "docs/committee_mozilla_las.md",
+   "bytes": 5538,
+   "sha256": "313ae906b036dce5"
+  },
+  {
+   "path": "docs/framework_architecture_governance.md",
+   "bytes": 5545,
+   "sha256": "abd53b52d29a2cf2"
+  },
+  {
+   "path": "docs/milpa_connection.md",
+   "bytes": 4481,
+   "sha256": "8ece1ac9361f1efa"
+  },
+  {
+   "path": "docs/multimodal_audit_protocol.md",
+   "bytes": 5160,
+   "sha256": "01bf0cef334537ab"
+  },
+  {
+   "path": "docs/prior_art_review.md",
+   "bytes": 4282,
+   "sha256": "387759a82dd20c66"
+  },
+  {
+   "path": "docs/reproducibility_checklist.md",
+   "bytes": 1439,
+   "sha256": "c08e64ed5fdedc3e"
+  },
+  {
+   "path": "docs/review_packet.md",
+   "bytes": 2603,
+   "sha256": "5a9588ee6c5c600d"
+  },
+  {
+   "path": "docs/teams_consolidated_MP4.md",
+   "bytes": 9486,
+   "sha256": "dbed90af78c5384c"
+  },
+  {
+   "path": "docs/teams_experts.md",
+   "bytes": 7113,
+   "sha256": "88a3ed0944537935"
+  },
+  {
+   "path": "docs/teams_harmonization.md",
+   "bytes": 4399,
+   "sha256": "65afc0a53f5e2419"
+  },
+  {
+   "path": "docs/teams_red.md",
+   "bytes": 6008,
+   "sha256": "1ea63141cc9a2675"
+  },
+  {
+   "path": "multimodal/_cache.npy",
+   "bytes": 8006336,
+   "sha256": null
+  },
+  {
+   "path": "multimodal/patch_manifest.json",
+   "bytes": 6637,
+   "sha256": "5b75ab28064cd104"
+  },
+  {
+   "path": "multimodal/patch_selection.json",
+   "bytes": 251,
+   "sha256": "cdae83afbdca90e2"
+  },
+  {
+   "path": "multimodal/patches/P1_high_claim.png",
+   "bytes": 171011,
+   "sha256": "2251c7de80491ca1"
+  },
+  {
+   "path": "multimodal/patches/P2_low_claim.png",
+   "bytes": 182246,
+   "sha256": "12cc089a33e08766"
+  },
+  {
+   "path": "multimodal/patches/P3_high_disagreement.png",
+   "bytes": 160087,
+   "sha256": "c827c600864cbdcf"
+  },
+  {
+   "path": "multimodal/patches/P4_transitional.png",
+   "bytes": 184906,
+   "sha256": "70e7db735e9127f8"
+  },
+  {
+   "path": "multimodal/patches/P5_cloud_edge.png",
+   "bytes": 163575,
+   "sha256": "70a0399dd8496a59"
+  },
+  {
+   "path": "multimodal/patches/P6_low_ndvi_soil.png",
+   "bytes": 193808,
+   "sha256": "d1429a0d8ab2b335"
+  },
+  {
+   "path": "notebooks/01_scene_inspection.ipynb",
+   "bytes": 676,
+   "sha256": "7e906edcfb76e799"
+  },
+  {
+   "path": "notebooks/02_scale_audit.ipynb",
+   "bytes": 1200,
+   "sha256": "c803e3cca86a0ae1"
+  },
+  {
+   "path": "notebooks/03_temporal_audit.ipynb",
+   "bytes": 758,
+   "sha256": "282cb078b32a3c51"
+  },
+  {
+   "path": "outputs/scale_audit.json",
+   "bytes": 2718,
+   "sha256": "7384adf7f87883a9"
+  },
+  {
+   "path": "outputs/scale_audit_second_season.json",
+   "bytes": 2708,
+   "sha256": "d3321189c1f11cf8"
+  },
+  {
+   "path": "outputs/temporal_audit.json",
+   "bytes": 529,
+   "sha256": "f503f1f5b9a7a689"
+  },
+  {
+   "path": "outputs/figures/claim_10_corrected.png",
+   "bytes": 72931,
+   "sha256": "66f61cbb7d317c8f"
+  },
+  {
+   "path": "outputs/figures/claim_300_corrected.png",
+   "bytes": 4852,
+   "sha256": "6960af9fd661fcc9"
+  },
+  {
+   "path": "outputs/figures/claim_30_corrected.png",
+   "bytes": 20092,
+   "sha256": "642c7c1e0bebaaae"
+  },
+  {
+   "path": "outputs/figures/disagreement_map.png",
+   "bytes": 71740,
+   "sha256": "880bcd91e795c7b4"
+  },
+  {
+   "path": "outputs/figures/fig1_threshold_sweep.png",
+   "bytes": 74903,
+   "sha256": "2d8fed09c23e99ca"
+  },
+  {
+   "path": "outputs/figures/fig1_threshold_sweep.svg",
+   "bytes": 23229,
+   "sha256": "8a19d1f3fd9614d1"
+  },
+  {
+   "path": "outputs/figures/fig2_temporal_inventory.png",
+   "bytes": 27490,
+   "sha256": "5c5b5dc13db9874e"
+  },
+  {
+   "path": "outputs/figures/fig2_temporal_inventory.svg",
+   "bytes": 15604,
+   "sha256": "61e07148186ffe50"
+  },
+  {
+   "path": "outputs/manifests/corrected_grids.npz",
+   "bytes": 2561664,
+   "sha256": "a66120d2f6da5692"
+  },
+  {
+   "path": "outputs/manifests/dates_used_2025.json",
+   "bytes": 1322,
+   "sha256": "c78e69627401eae1"
+  },
+  {
+   "path": "outputs/manifests/disagreement_map.npy",
+   "bytes": 631928,
+   "sha256": "a93bd64756ecf756"
+  },
+  {
+   "path": "outputs/manifests/evidence_manifest.json",
+   "bytes": 1799,
+   "sha256": "aa138def01f86572"
+  },
+  {
+   "path": "outputs/manifests/inventory_2025.json",
+   "bytes": 34080,
+   "sha256": "52de3d538507c2e9"
+  },
+  {
+   "path": "outputs/manifests/scene_metadata_baseline.json",
+   "bytes": 693,
+   "sha256": "d1e7c42c72660d57"
+  },
+  {
+   "path": "outputs/manifests/second_season_candidates.json",
+   "bytes": 2281,
+   "sha256": "fe505b32991e95e8"
+  },
+  {
+   "path": "outputs/manifests/stac_item_baseline.json",
+   "bytes": 28680,
+   "sha256": "a6403300b08e433e"
+  },
+  {
+   "path": "outputs/manifests/stac_item_second_season.json",
+   "bytes": 28713,
+   "sha256": "e7bbf5c0badd4d57"
+  },
+  {
+   "path": "outputs/manifests/valid_fraction_stack_2025.npy",
+   "bytes": 274688,
+   "sha256": "144dd77d29232cf2"
+  },
+  {
+   "path": "outputs/reports/execution_log.json",
+   "bytes": 279,
+   "sha256": "3a9257c1d3be0350"
+  },
+  {
+   "path": "outputs/reports/forensic_audit.md",
+   "bytes": 3818,
+   "sha256": "579d68d8295df326"
+  },
+  {
+   "path": "outputs/reports/threshold_sweep.csv",
+   "bytes": 324,
+   "sha256": "b7dc8c39284ae5af"
+  },
+  {
+   "path": "review_packets/packet_1_earth_observation.md",
+   "bytes": 1156,
+   "sha256": "ede830f895056663"
+  },
+  {
+   "path": "review_packets/packet_2_geospatial_statistics.md",
+   "bytes": 925,
+   "sha256": "5ba58847ff534818"
+  },
+  {
+   "path": "review_packets/packet_3_multimodal_evaluation.md",
+   "bytes": 1024,
+   "sha256": "4aee32cccb6ce0d3"
+  },
+  {
+   "path": "review_packets/packet_4_community_governance.md",
+   "bytes": 902,
+   "sha256": "87ae274cccaa39a9"
+  },
+  {
+   "path": "scripts/run_audit.py",
+   "bytes": 340,
+   "sha256": "231af7b935c2d23c"
+  },
+  {
+   "path": "src/planetary_audit/__init__.py",
+   "bytes": 83,
+   "sha256": "016420e149f9a9b2"
+  },
+  {
+   "path": "src/planetary_audit/aggregation.py",
+   "bytes": 2009,
+   "sha256": "5b802011628f5a49"
+  },
+  {
+   "path": "src/planetary_audit/masking.py",
+   "bytes": 1036,
+   "sha256": "4b38cccdb7a061f0"
+  },
+  {
+   "path": "src/planetary_audit/metrics.py",
+   "bytes": 1795,
+   "sha256": "d9f95da87293ea2d"
+  },
+  {
+   "path": "src/planetary_audit/ndvi.py",
+   "bytes": 459,
+   "sha256": "c9787651289ed502"
+  },
+  {
+   "path": "src/planetary_audit/pipeline.py",
+   "bytes": 7689,
+   "sha256": "ddbf73e8f82ab19d"
+  },
+  {
+   "path": "src/planetary_audit/raster_io.py",
+   "bytes": 1940,
+   "sha256": "99b7bc17a7a74648"
+  },
+  {
+   "path": "src/planetary_audit/reporting.py",
+   "bytes": 1499,
+   "sha256": "d75297d12311171b"
+  },
+  {
+   "path": "src/planetary_audit/scale_audit.py",
+   "bytes": 4822,
+   "sha256": "3420b13f8b6cafb8"
+  },
+  {
+   "path": "src/planetary_audit/stac.py",
+   "bytes": 1510,
+   "sha256": "fd25143a91cd39a6"
+  },
+  {
+   "path": "src/planetary_audit/temporal_audit.py",
+   "bytes": 4525,
+   "sha256": "5822ca773e5a023f"
+  },
+  {
+   "path": "src/planetary_audit.egg-info/PKG-INFO",
+   "bytes": 501,
+   "sha256": "6a4ef960c3c9aa3f"
+  },
+  {
+   "path": "src/planetary_audit.egg-info/SOURCES.txt",
+   "bytes": 712,
+   "sha256": "02f4c1b75e55b2e7"
+  },
+  {
+   "path": "src/planetary_audit.egg-info/dependency_links.txt",
+   "bytes": 1,
+   "sha256": "01ba4719c80b6fe9"
+  },
+  {
+   "path": "src/planetary_audit.egg-info/requires.txt",
+   "bytes": 117,
+   "sha256": "3070bd92f27460b3"
+  },
+  {
+   "path": "src/planetary_audit.egg-info/top_level.txt",
+   "bytes": 16,
+   "sha256": "3872e99eaad1d90f"
+  },
+  {
+   "path": "tests/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c14"
+  },
+  {
+   "path": "tests/test_aggregation.py",
+   "bytes": 1539,
+   "sha256": "ad452e482b8b15e5"
+  },
+  {
+   "path": "tests/test_masks.py",
+   "bytes": 890,
+   "sha256": "25f99a7cb542c190"
+  },
+  {
+   "path": "tests/test_metrics.py",
+   "bytes": 1101,
+   "sha256": "76480fcfe5f9838f"
+  },
+  {
+   "path": "tests/test_ndvi.py",
+   "bytes": 628,
+   "sha256": "c9d86d9945b02fbc"
+  },
+  {
+   "path": "tests/test_temporal.py",
+   "bytes": 1021,
+   "sha256": "ae8598f37991e249"
+  }
+ ]
+}

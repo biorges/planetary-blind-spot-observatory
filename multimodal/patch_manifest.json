@@ -1,0 +1,221 @@
+{
+  "schema": "pbso.multimodal-image-manifest/v1",
+  "patches": [
+    {
+      "patch_id": "P1-high-claim",
+      "file": "patches/P1_high_claim.png",
+      "sha256": "2251c7de80491ca1149b5351fd632b34a267720cda16b51c4db63a27482e4b5b",
+      "dimensions_px": [
+        256,
+        256
+      ],
+      "displayed_resolution_m": 10,
+      "source_item": "S2B_14QPF_20241128_0_L2A",
+      "source_date": "2024-11-28",
+      "aoi_box_epsg4326": [
+        -97.14,
+        18.8,
+        -97.06,
+        18.87
+      ],
+      "crs": "EPSG:32614",
+      "composition": "false-colour: NIR->R, Red->G and B; 2-98%% percentile stretch per channel",
+      "bands": [
+        "nir (B08)",
+        "red (B04)"
+      ],
+      "preprocessing": "read from COG via rasterio window; no resampling (native 10 m)",
+      "centre_row_col": [
+        508,
+        136
+      ],
+      "patch_stats": {
+        "valid_frac": 0.869,
+        "ndvi_p50": 0.846,
+        "claim_share_300m_ctx": null
+      },
+      "context_metadata_supplied_to_model": "NONE (image-only condition)",
+      "export_script": "notebook cell (pbso session 2026-12); see multimodal/patch_manifest.json"
+    },
+    {
+      "patch_id": "P2-low-claim",
+      "file": "patches/P2_low_claim.png",
+      "sha256": "12cc089a33e087665f6158b205d9cb549bd55f64648e059aeab1310a13109ffa",
+      "dimensions_px": [
+        256,
+        256
+      ],
+      "displayed_resolution_m": 10,
+      "source_item": "S2B_14QPF_20241128_0_L2A",
+      "source_date": "2024-11-28",
+      "aoi_box_epsg4326": [
+        -97.14,
+        18.8,
+        -97.06,
+        18.87
+      ],
+      "crs": "EPSG:32614",
+      "composition": "false-colour: NIR->R, Red->G and B; 2-98%% percentile stretch per channel",
+      "bands": [
+        "nir (B08)",
+        "red (B04)"
+      ],
+      "preprocessing": "read from COG via rasterio window; no resampling (native 10 m)",
+      "centre_row_col": [
+        324,
+        329
+      ],
+      "patch_stats": {
+        "valid_frac": 0.9959,
+        "ndvi_p50": 0.237,
+        "claim_share_300m_ctx": null
+      },
+      "context_metadata_supplied_to_model": "NONE (image-only condition)",
+      "export_script": "notebook cell (pbso session 2026-12); see multimodal/patch_manifest.json"
+    },
+    {
+      "patch_id": "P3-high-disagreement",
+      "file": "patches/P3_high_disagreement.png",
+      "sha256": "c827c600864cbdcf6e0c16b98d9bdde43bffb4e8377750ea6fa2224880ba33cc",
+      "dimensions_px": [
+        247,
+        256
+      ],
+      "displayed_resolution_m": 10,
+      "source_item": "S2B_14QPF_20241128_0_L2A",
+      "source_date": "2024-11-28",
+      "aoi_box_epsg4326": [
+        -97.14,
+        18.8,
+        -97.06,
+        18.87
+      ],
+      "crs": "EPSG:32614",
+      "composition": "false-colour: NIR->R, Red->G and B; 2-98%% percentile stretch per channel",
+      "bands": [
+        "nir (B08)",
+        "red (B04)"
+      ],
+      "preprocessing": "read from COG via rasterio window; no resampling (native 10 m)",
+      "centre_row_col": [
+        665,
+        295
+      ],
+      "patch_stats": {
+        "valid_frac": 0.9128,
+        "ndvi_p50": 0.814,
+        "claim_share_300m_ctx": null
+      },
+      "context_metadata_supplied_to_model": "NONE (image-only condition)",
+      "export_script": "notebook cell (pbso session 2026-12); see multimodal/patch_manifest.json"
+    },
+    {
+      "patch_id": "P4-transitional",
+      "file": "patches/P4_transitional.png",
+      "sha256": "70e7db735e9127f8e8fcec19c75468fb13356bd8be678569e7defa151cd3217f",
+      "dimensions_px": [
+        256,
+        256
+      ],
+      "displayed_resolution_m": 10,
+      "source_item": "S2B_14QPF_20241128_0_L2A",
+      "source_date": "2024-11-28",
+      "aoi_box_epsg4326": [
+        -97.14,
+        18.8,
+        -97.06,
+        18.87
+      ],
+      "crs": "EPSG:32614",
+      "composition": "false-colour: NIR->R, Red->G and B; 2-98%% percentile stretch per channel",
+      "bands": [
+        "nir (B08)",
+        "red (B04)"
+      ],
+      "preprocessing": "read from COG via rasterio window; no resampling (native 10 m)",
+      "centre_row_col": [
+        340,
+        434
+      ],
+      "patch_stats": {
+        "valid_frac": 0.9984,
+        "ndvi_p50": 0.215,
+        "claim_share_300m_ctx": null
+      },
+      "context_metadata_supplied_to_model": "NONE (image-only condition)",
+      "export_script": "notebook cell (pbso session 2026-12); see multimodal/patch_manifest.json"
+    },
+    {
+      "patch_id": "P5-cloud-edge",
+      "file": "patches/P5_cloud_edge.png",
+      "sha256": "70a0399dd8496a593a4e25d59b02180fcd28eb0cd37ef3985e5e16680487ec2b",
+      "dimensions_px": [
+        256,
+        256
+      ],
+      "displayed_resolution_m": 10,
+      "source_item": "S2B_14QPF_20241128_0_L2A",
+      "source_date": "2024-11-28",
+      "aoi_box_epsg4326": [
+        -97.14,
+        18.8,
+        -97.06,
+        18.87
+      ],
+      "crs": "EPSG:32614",
+      "composition": "false-colour: NIR->R, Red->G and B; 2-98%% percentile stretch per channel",
+      "bands": [
+        "nir (B08)",
+        "red (B04)"
+      ],
+      "preprocessing": "read from COG via rasterio window; no resampling (native 10 m)",
+      "centre_row_col": [
+        582,
+        274
+      ],
+      "patch_stats": {
+        "valid_frac": 0.8792,
+        "ndvi_p50": 0.822,
+        "claim_share_300m_ctx": null
+      },
+      "context_metadata_supplied_to_model": "NONE (image-only condition)",
+      "export_script": "notebook cell (pbso session 2026-12); see multimodal/patch_manifest.json"
+    },
+    {
+      "patch_id": "P6-low-ndvi-soil",
+      "file": "patches/P6_low_ndvi_soil.png",
+      "sha256": "d1429a0d8ab2b335148fc9e707ca58ceab8957d6551992947a1a8e54fad1bf38",
+      "dimensions_px": [
+        256,
+        256
+      ],
+      "displayed_resolution_m": 10,
+      "source_item": "S2B_14QPF_20241128_0_L2A",
+      "source_date": "2024-11-28",
+      "aoi_box_epsg4326": [
+        -97.14,
+        18.8,
+        -97.06,
+        18.87
+      ],
+      "crs": "EPSG:32614",
+      "composition": "false-colour: NIR->R, Red->G and B; 2-98%% percentile stretch per channel",
+      "bands": [
+        "nir (B08)",
+        "red (B04)"
+      ],
+      "preprocessing": "read from COG via rasterio window; no resampling (native 10 m)",
+      "centre_row_col": [
+        261,
+        431
+      ],
+      "patch_stats": {
+        "valid_frac": 0.9992,
+        "ndvi_p50": 0.185,
+        "claim_share_300m_ctx": null
+      },
+      "context_metadata_supplied_to_model": "NONE (image-only condition)",
+      "export_script": "notebook cell (pbso session 2026-12); see multimodal/patch_manifest.json"
+    }
+  ]
+}

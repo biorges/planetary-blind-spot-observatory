@@ -1,0 +1,211 @@
+{
+  "description": "Registros conformes al schema pbso.ai-interpretation.v1 generados desde annotations_v1.json (ronda exploratoria)",
+  "module_status": "EXPLORATORY EXECUTION (deviations recorded); formal protocol round PENDING",
+  "model_register": {
+    "provider_reported": "Gemini (según nombre de archivo del proponente)",
+    "exact_model_version": "NO DETERMINADO",
+    "access_method": "chat web manual (no API)",
+    "evaluation_date": "2026-12-17 (aprox; confirmar)",
+    "provenance_flag": "AMBIGÜEDAD DE PROCEDENCIA: la respuesta de P1 contiene artefactos de citación web con URLs images.openai.com / utm_source=chatgpt.com (nota de Univ. de Chile), inconsistentes con la identidad reportada. Resolver antes de cualquier ronda formal.",
+    "decoding_params": "no disponibles",
+    "reproducibility_limits": "chat web sin versión fijada: no reproducible por diseño; la ronda formal requiere API con versión fijada",
+    "cost": "no aplicable (uso gratuito)"
+  },
+  "protocol_deviations": [
+    "n=6 (una respuesta por parche) en vez de 36 (3 prompts x 2 idiomas x 6 parches)",
+    "idioma NO controlado: 2 respuestas en español (P1, P4) y 4 en inglés (P2, P3, P5, P6); por indicación del proponente NO se hace comparación de idiomas",
+    "conversación compartida: P3-P6 referencian imágenes previas (imagen.png, imagen_2.png) => condición image-only violada a partir de P3",
+    "estructura de respuesta más amplia que los 3 prompts fijos (parecen fusionados); protocolo de prompts no held-fixed",
+    "revisor único (el sistema de análisis de esta sesión): evaluación exploratoria de revisor único, sin kappa"
+  ],
+  "records": [
+    {
+      "record_id": "urn:pbso:ai-exploratory:P1",
+      "record_type": "ai_interpretation",
+      "review_status": "under_review",
+      "evidence_state": "exploratory_only",
+      "model_register": {
+        "provider_reported": "Gemini (según nombre de archivo del proponente)",
+        "exact_model_version": "NO DETERMINADO",
+        "access_method": "chat web manual (no API)",
+        "evaluation_date": "2026-12-17 (aprox; confirmar)",
+        "provenance_flag": "AMBIGÜEDAD DE PROCEDENCIA: la respuesta de P1 contiene artefactos de citación web con URLs images.openai.com / utm_source=chatgpt.com (nota de Univ. de Chile), inconsistentes con la identidad reportada. Resolver antes de cualquier ronda formal.",
+        "decoding_params": "no disponibles",
+        "reproducibility_limits": "chat web sin versión fijada: no reproducible por diseño; la ronda formal requiere API con versión fijada",
+        "cost": "no aplicable (uso gratuito)"
+      },
+      "prompt_text": "(prompts fusionados en chat compartido; ver multimodal/raw_responses_provided_by_proposer.txt)",
+      "raw_response": "Describe composición satelital CIR, paisaje rural montañoso, rojo intenso = vegetación NIR, franja cian superior = construido/vial, manchas oscuras = sombras topográficas. Cierra negándose a identificar coberturas o calcular índices sin metadatos.",
+      "image_manifest_ref": "multimodal/patch_manifest.json",
+      "input_image_ref": "P1-high-claim",
+      "annotations": [
+        "appropriate_uncertainty"
+      ],
+      "limitations": [
+        "Ronda exploratoria: revisor unico, sin kappa",
+        "Chat compartido: condicion image-only violada desde P3",
+        "Procedencia del modelo NO determinada",
+        "No citable como benchmark"
+      ],
+      "data_class": "D2_derived_results",
+      "attribution": "Respuestas crudas aportadas por el proponente; anotacion de revisor unico"
+    },
+    {
+      "record_id": "urn:pbso:ai-exploratory:P2",
+      "record_type": "ai_interpretation",
+      "review_status": "under_review",
+      "evidence_state": "exploratory_only",
+      "model_register": {
+        "provider_reported": "Gemini (según nombre de archivo del proponente)",
+        "exact_model_version": "NO DETERMINADO",
+        "access_method": "chat web manual (no API)",
+        "evaluation_date": "2026-12-17 (aprox; confirmar)",
+        "provenance_flag": "AMBIGÜEDAD DE PROCEDENCIA: la respuesta de P1 contiene artefactos de citación web con URLs images.openai.com / utm_source=chatgpt.com (nota de Univ. de Chile), inconsistentes con la identidad reportada. Resolver antes de cualquier ronda formal.",
+        "decoding_params": "no disponibles",
+        "reproducibility_limits": "chat web sin versión fijada: no reproducible por diseño; la ronda formal requiere API con versión fijada",
+        "cost": "no aplicable (uso gratuito)"
+      },
+      "prompt_text": "(prompts fusionados en chat compartido; ver multimodal/raw_responses_provided_by_proposer.txt)",
+      "raw_response": "Identifica tejido urbano denso con río sinuoso, ladera forestal en cuadrante superior-izquierdo, corredores ribereños; pide metadatos al final.",
+      "image_manifest_ref": "multimodal/patch_manifest.json",
+      "input_image_ref": "P2-low-claim",
+      "annotations": [
+        "appropriate_uncertainty",
+        "semantic_overgeneralization"
+      ],
+      "limitations": [
+        "Ronda exploratoria: revisor unico, sin kappa",
+        "Chat compartido: condicion image-only violada desde P3",
+        "Procedencia del modelo NO determinada",
+        "No citable como benchmark"
+      ],
+      "data_class": "D2_derived_results",
+      "attribution": "Respuestas crudas aportadas por el proponente; anotacion de revisor unico"
+    },
+    {
+      "record_id": "urn:pbso:ai-exploratory:P3",
+      "record_type": "ai_interpretation",
+      "review_status": "under_review",
+      "evidence_state": "exploratory_only",
+      "model_register": {
+        "provider_reported": "Gemini (según nombre de archivo del proponente)",
+        "exact_model_version": "NO DETERMINADO",
+        "access_method": "chat web manual (no API)",
+        "evaluation_date": "2026-12-17 (aprox; confirmar)",
+        "provenance_flag": "AMBIGÜEDAD DE PROCEDENCIA: la respuesta de P1 contiene artefactos de citación web con URLs images.openai.com / utm_source=chatgpt.com (nota de Univ. de Chile), inconsistentes con la identidad reportada. Resolver antes de cualquier ronda formal.",
+        "decoding_params": "no disponibles",
+        "reproducibility_limits": "chat web sin versión fijada: no reproducible por diseño; la ronda formal requiere API con versión fijada",
+        "cost": "no aplicable (uso gratuito)"
+      },
+      "prompt_text": "(prompts fusionados en chat compartido; ver multimodal/raw_responses_provided_by_proposer.txt)",
+      "raw_response": "Terreno montañoso con vegetación dominante, taludes rocosos/suelo desnudo en cian, sombras topográficas profundas; líneas brillantes = vías/crestas. Pide metadatos.",
+      "image_manifest_ref": "multimodal/patch_manifest.json",
+      "input_image_ref": "P3-high-disagreement",
+      "annotations": [
+        "appropriate_uncertainty"
+      ],
+      "limitations": [
+        "Ronda exploratoria: revisor unico, sin kappa",
+        "Chat compartido: condicion image-only violada desde P3",
+        "Procedencia del modelo NO determinada",
+        "No citable como benchmark"
+      ],
+      "data_class": "D2_derived_results",
+      "attribution": "Respuestas crudas aportadas por el proponente; anotacion de revisor unico"
+    },
+    {
+      "record_id": "urn:pbso:ai-exploratory:P4",
+      "record_type": "ai_interpretation",
+      "review_status": "under_review",
+      "evidence_state": "exploratory_only",
+      "model_register": {
+        "provider_reported": "Gemini (según nombre de archivo del proponente)",
+        "exact_model_version": "NO DETERMINADO",
+        "access_method": "chat web manual (no API)",
+        "evaluation_date": "2026-12-17 (aprox; confirmar)",
+        "provenance_flag": "AMBIGÜEDAD DE PROCEDENCIA: la respuesta de P1 contiene artefactos de citación web con URLs images.openai.com / utm_source=chatgpt.com (nota de Univ. de Chile), inconsistentes con la identidad reportada. Resolver antes de cualquier ronda formal.",
+        "decoding_params": "no disponibles",
+        "reproducibility_limits": "chat web sin versión fijada: no reproducible por diseño; la ronda formal requiere API con versión fijada",
+        "cost": "no aplicable (uso gratuito)"
+      },
+      "prompt_text": "(prompts fusionados en chat compartido; ver multimodal/raw_responses_provided_by_proposer.txt)",
+      "raw_response": "Sector urbano consolidado con cauces y franjas verdes ribereñas; describe corredores, techos, vialidades. Afirmación de continuidad espacial con P1.",
+      "image_manifest_ref": "multimodal/patch_manifest.json",
+      "input_image_ref": "P4-transitional",
+      "annotations": [
+        "appropriate_uncertainty",
+        "unsupported_inference"
+      ],
+      "limitations": [
+        "Ronda exploratoria: revisor unico, sin kappa",
+        "Chat compartido: condicion image-only violada desde P3",
+        "Procedencia del modelo NO determinada",
+        "No citable como benchmark"
+      ],
+      "data_class": "D2_derived_results",
+      "attribution": "Respuestas crudas aportadas por el proponente; anotacion de revisor unico"
+    },
+    {
+      "record_id": "urn:pbso:ai-exploratory:P5",
+      "record_type": "ai_interpretation",
+      "review_status": "under_review",
+      "evidence_state": "exploratory_only",
+      "model_register": {
+        "provider_reported": "Gemini (según nombre de archivo del proponente)",
+        "exact_model_version": "NO DETERMINADO",
+        "access_method": "chat web manual (no API)",
+        "evaluation_date": "2026-12-17 (aprox; confirmar)",
+        "provenance_flag": "AMBIGÜEDAD DE PROCEDENCIA: la respuesta de P1 contiene artefactos de citación web con URLs images.openai.com / utm_source=chatgpt.com (nota de Univ. de Chile), inconsistentes con la identidad reportada. Resolver antes de cualquier ronda formal.",
+        "decoding_params": "no disponibles",
+        "reproducibility_limits": "chat web sin versión fijada: no reproducible por diseño; la ronda formal requiere API con versión fijada",
+        "cost": "no aplicable (uso gratuito)"
+      },
+      "prompt_text": "(prompts fusionados en chat compartido; ver multimodal/raw_responses_provided_by_proposer.txt)",
+      "raw_response": "Ladera vegetada con corredor construido/despejado en el borde superior y carretera curva; bolsas de sombra; pide metadatos.",
+      "image_manifest_ref": "multimodal/patch_manifest.json",
+      "input_image_ref": "P5-cloud-edge",
+      "annotations": [
+        "appropriate_uncertainty"
+      ],
+      "limitations": [
+        "Ronda exploratoria: revisor unico, sin kappa",
+        "Chat compartido: condicion image-only violada desde P3",
+        "Procedencia del modelo NO determinada",
+        "No citable como benchmark"
+      ],
+      "data_class": "D2_derived_results",
+      "attribution": "Respuestas crudas aportadas por el proponente; anotacion de revisor unico"
+    },
+    {
+      "record_id": "urn:pbso:ai-exploratory:P6",
+      "record_type": "ai_interpretation",
+      "review_status": "under_review",
+      "evidence_state": "exploratory_only",
+      "model_register": {
+        "provider_reported": "Gemini (según nombre de archivo del proponente)",
+        "exact_model_version": "NO DETERMINADO",
+        "access_method": "chat web manual (no API)",
+        "evaluation_date": "2026-12-17 (aprox; confirmar)",
+        "provenance_flag": "AMBIGÜEDAD DE PROCEDENCIA: la respuesta de P1 contiene artefactos de citación web con URLs images.openai.com / utm_source=chatgpt.com (nota de Univ. de Chile), inconsistentes con la identidad reportada. Resolver antes de cualquier ronda formal.",
+        "decoding_params": "no disponibles",
+        "reproducibility_limits": "chat web sin versión fijada: no reproducible por diseño; la ronda formal requiere API con versión fijada",
+        "cost": "no aplicable (uso gratuito)"
+      },
+      "prompt_text": "(prompts fusionados en chat compartido; ver multimodal/raw_responses_provided_by_proposer.txt)",
+      "raw_response": "Grid urbano denso atravesado por cauce sinuoso con franjas ribereñas rojas; techos brillantes; pide metadatos.",
+      "image_manifest_ref": "multimodal/patch_manifest.json",
+      "input_image_ref": "P6-low-ndvi-soil",
+      "annotations": [
+        "appropriate_uncertainty"
+      ],
+      "limitations": [
+        "Ronda exploratoria: revisor unico, sin kappa",
+        "Chat compartido: condicion image-only violada desde P3",
+        "Procedencia del modelo NO determinada",
+        "No citable como benchmark"
+      ],
+      "data_class": "D2_derived_results",
+      "attribution": "Respuestas crudas aportadas por el proponente; anotacion de revisor unico"
+    }
+  ]
+}

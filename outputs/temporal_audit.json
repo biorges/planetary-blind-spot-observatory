@@ -1,0 +1,45 @@
+{
+ "n_dates": 88,
+ "n_items": 176,
+ "reference_grid_cells": [
+  26,
+  30
+ ],
+ "usability": {
+  "0.7": 39,
+  "0.8": 31,
+  "0.9": 26
+ },
+ "windows": {
+  "0.7": {
+   "calendar": {
+    "n": 26,
+    "blind": 4
+   },
+   "original_sliding": {
+    "n": 74,
+    "blind": 8
+   }
+  },
+  "0.8": {
+   "calendar": {
+    "n": 26,
+    "blind": 6
+   },
+   "original_sliding": {
+    "n": 74,
+    "blind": 14
+   }
+  },
+  "0.9": {
+   "calendar": {
+    "n": 26,
+    "blind": 9
+   },
+   "original_sliding": {
+    "n": 74,
+    "blind": 28
+   }
+  }
+ }
+}

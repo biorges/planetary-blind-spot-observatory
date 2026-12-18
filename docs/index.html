@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Planetary Blind-Spot Observatory — v0.4 (narrativa aprobada)</title>
+<meta name="description" content="Kit abierto y reproducible que sigue el recorrido de una observación satelital a las afirmaciones sobre un territorio. Piloto: Ajalpan, Puebla, México. An open, reproducible audit kit tracing how satellite evidence becomes territorial claims.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Lora:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/site.css">
+
+<style>
+/* v0.4 adjustments (v0.3 preserved as index_v0.3.html; styles/site.css unchanged) */
+.hero .lead{font-size:20px}
+.hero .lead + p{color:var(--muted)}
+.tell div{border-left:3px solid var(--sage)}
+.tell .no{border-left-color:#E4C7B8;background:#FBF6F3}
+table{font-size:14.5px}
+th{letter-spacing:.2px}
+h2{letter-spacing:-.2px}
+.chips{font-size:13px}
+@media(max-width:600px){.hero .lead{font-size:18px}}
+</style>
+</head>
+<body data-lang="es">
+<a class="skip" href="#v1">Ir al contenido / Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <p class="langtag" style="display:flex;justify-content:space-between;align-items:center">
+      <span>Observatorio de puntos ciegos planetarios </span>
+      <span style="display:flex;gap:6px">
+        <button type="button" class="lang" id="btn-es" aria-pressed="true">Español</button>
+        <button type="button" class="lang" id="btn-en" aria-pressed="false">English</button>
+      </span>
+    </p>
+    <h1 class="es">El Observatorio de Puntos Ciegos Planetarios</h1>
+    <h1 class="en">The Planetary Blind-Spot Observatory</h1>
+    <p class="es" style="color:var(--muted)">Una investigación sobre cómo las observaciones de la Tierra se convierten en afirmaciones sobre los territorios.</p>
+    <p class="en" style="color:var(--muted)">An investigation into how Earth observations are transformed into claims about territories.</p>
+  </div>
+</header>
+<nav class="views" aria-label="Secciones / Sections">
+  <a class="es" href="#v1">1. Mirar el paisaje</a><a class="en" href="#v1">1. Looking at the landscape</a>
+  <a class="es" href="#v2">2. De imagen a dato</a><a class="en" href="#v2">2. How an image becomes data</a>
+  <a class="es" href="#v3">3. Cuando la escala cambia el cuadro</a><a class="en" href="#v3">3. When scale changes the picture</a>
+  <a class="es" href="#v4">4. Cuando falta observación</a><a class="en" href="#v4">4. When observations are missing</a>
+  <a class="es" href="#v5">5. Lo que la IA ve, y lo que puede pasar por alto</a><a class="en" href="#v5">5. What AI sees, and what it may miss</a>
+  <a class="es" href="#v6">6. Evidencia, personas, preguntas</a><a class="en" href="#v6">6. Evidence, people, questions</a>
+</nav>
+
+<main>
+
+<section class="hero" aria-label="Introducción">
+  <p class="quote es">Una exploración crítica de cómo pasamos de observar la Tierra a formular afirmaciones sobre sus territorios.</p>
+  <p class="quote en">A critical exploration of how we move from observing the Earth to making claims about its territories.</p>
+  <p class="lead es">¿Qué podemos saber de un territorio a partir de una imagen satelital? Y, quizá más importante, ¿qué aspectos de ese territorio permanecen fuera de nuestra observación?</p>
+  <p class="lead en">What can we know about a territory from a satellite image? And, perhaps more important, what aspects of that territory remain outside our view?</p>
+  <p class="es">Una imagen puede mostrar montañas, vegetación, asentamientos y cursos de agua. También puede convertirse en una fuente de datos, alimentar un modelo y terminar respaldando una afirmación sobre el lugar que representa. Pero entre esos pasos ocurren muchas cosas. La resolución determina qué detalles podemos distinguir; las nubes y la disponibilidad de imágenes condicionan cuándo podemos observar; las decisiones de procesamiento modifican los datos, y los modelos de inteligencia artificial pueden introducir interpretaciones que no siempre están respaldadas por lo que aparece en la imagen.</p>
+  <p class="en">An image can show mountains, vegetation, settlements and watercourses. It can also become a source of data, feed a model, and end up backing a claim about the place it represents. But a great deal happens between those steps. Resolution determines which details we can distinguish; clouds and image availability constrain when we can observe; processing decisions alter the data; and AI models can introduce interpretations that are not always supported by what appears in the image.</p>
+  <p class="es">Este observatorio examina ese recorrido. Utiliza un paisaje agrícola cercano a Ajalpan, Puebla (México), como caso de estudio para explorar qué permanece visible, qué cambia al modificar la escala y qué hay que reconocer cuando la evidencia disponible no permite llegar más lejos.</p>
+  <p class="en">This observatory examines that journey. It takes an agricultural landscape near Ajalpan, Puebla, as a case study to explore what remains visible, what changes when the scale is altered, and what must be acknowledged when the available evidence will not go further.</p>
+  <div class="place">
+    <p class="es"><strong>Piloto:</strong> paisaje agrícola cerca de Ajalpan, Puebla, México (Sierra Negra). Área de estudio de 65.3 km². Datos abiertos Copernicus Sentinel-2.</p>
+    <p class="en"><strong>Pilot:</strong> an agricultural landscape near Ajalpan, Puebla, Mexico (Sierra Negra). 65.3 km² study area. Open Copernicus Sentinel-2 data.</p>
+  </div>
+  <p class="es">Este es un prototipo de investigación. Los análisis se han reproducido internamente y el pipeline central cuenta con pruebas automatizadas. Algunos componentes siguen siendo exploratorios y todavía están pendientes la revisión externa y la replicación independiente. Te invito a recorrer las seis secciones y a examinar tanto los resultados como sus límites.</p>
+  <p class="en">This is a research prototype. The analyses have been reproduced internally, and the core pipeline is covered by automated tests. Some components remain exploratory, and external review and independent replication are still pending. I invite you to walk through the six sections and examine the results and their limits alike.</p>
+  <p class="langtag"><strong class="es">Estado del proyecto</strong><strong class="en">Project status</strong><br>
+  <span class="es">Reproducción interna completada · Pruebas automatizadas del pipeline · Protocolo documentado · Interpretación por IA exploratoria · Revisión externa pendiente · Replicación independiente pendiente · Participación comunitaria en este proyecto aún no establecida.</span>
+  <span class="en">Internal reproduction completed · Automated pipeline tests · Documented protocol · AI interpretation exploratory · External review pending · Independent replication pending · Community participation in this project not yet established.</span></p>
+</section>
+
+<section class="view" id="v1">
+  <h2 class="es">1. Mirar el paisaje</h2><h2 class="en">1. Looking at the landscape</h2>
+  <p class="tech-sub"><span class="es">El territorio antes de convertirse en un conjunto de datos.</span><span class="en">The territory before it becomes a set of data.</span></p>
+  <p class="es">Comencemos con una imagen. En este caso, una observación del satélite Sentinel-2B tomada el 28 de noviembre de 2024, con el cielo prácticamente despejado.</p>
+  <p class="en">Let’s start with an image. In this case, an observation from the Sentinel-2B satellite taken on 28 November 2024, with a practically clear sky.</p>
+  <p class="es">A partir de esa escena delimité un área de 65.3 km² cerca de Ajalpan, Puebla. En ella conviven montañas con vegetación densa, asentamientos, cursos de agua y tierras de cultivo. Es el paisaje que este observatorio utilizará para seguir el recorrido desde una observación satelital hasta las afirmaciones que podemos formular sobre un territorio.</p>
+  <p class="en">From that scene I delimited a 65.3 km² area near Ajalpan, Puebla. It holds mountains with dense vegetation, settlements, watercourses and farmland. It is the landscape this observatory will use to follow the journey from a satellite observation to the claims we can make about a territory.</p>
+  <figure>
+    <img src="assets/claim_10_corrected.png" alt="Mapa en falso color del área de estudio a 10 m con las celdas clasificadas como vegetación resaltadas / False-colour map of the 10 m study area with vegetation cells highlighted" data-alt-es="Mapa en falso color del área de estudio a 10 m; las celdas clasificadas como vegetación aparecen resaltadas" data-alt-en="False-colour map of the 10 m study area; cells classified as vegetation are highlighted">
+    <figcaption class="es"><strong>Imagen:</strong> mapa en falso color del área de estudio a 10 m, con las celdas clasificadas como vegetación resaltadas. La vegetación aparece en verde olivo. Para el análisis se utiliza un umbral de NDVI ≥ 0.40, que divide los píxeles en dos categorías.</figcaption>
+    <figcaption class="en"><strong>Image:</strong> false-colour map of the 10 m study area, with cells classified as vegetation highlighted. Vegetation appears in olive green. For the analysis, an NDVI ≥ 0.40 threshold divides pixels into two categories.</figcaption>
+  </figure>
+  <div class="tell">
+    <div><h3 class="es">Lo que podemos observar</h3><h3 class="en">What we can observe</h3>
+      <p class="es">La exploración parte de una escena concreta, con fecha, sensor y condiciones de nubosidad registrados. Es un punto de partida delimitado para examinar qué información podemos obtener de ella.</p>
+      <p class="en">The exploration starts from a concrete scene, with its date, sensor and cloud conditions on record. It is a bounded starting point for examining what information we can draw from it.</p></div>
+    <div class="no"><h3 class="es">Lo que permanece fuera de la imagen</h3><h3 class="en">What stays outside the image</h3>
+      <p class="es">La escena no nos dice qué cultivos hay, quién trabaja la tierra ni si el paisaje está «sano». El umbral utilizado tampoco se ha validado mediante observaciones de campo. Se trata de un criterio ilustrativo y pre-registrado, no de una clasificación de vegetación verificada.</p>
+      <p class="en">The scene does not tell us which crops grow there, who works the land, or whether the landscape is "healthy". Nor has the threshold used been field-validated. It is an illustrative, pre-registered criterion, not a verified vegetation classification.</p></div>
+  </div>
+  <details><summary class="es">Detalles de la escena</summary><summary class="en">Scene details</summary><div class="inner">
+    <p class="es">Escena S2B_14QPF_20241128_0_L2A (2024-11-28T17:08:43Z, Sentinel-2B MSI, línea base 05.11, nubosidad de escena 7e-06 %). AOI: rectángulo lon/lat [−97.14, 18.80, −97.06, 18.87]; área 65.3 km² (UTM 14N; 65.3 km² geodésico); raster 784 × 835 px a 10 m.</p>
+    <p class="en">Scene S2B_14QPF_20241128_0_L2A (2024-11-28T17:08:43Z, Sentinel-2B MSI, baseline 05.11, scene cloudiness 7e-06 %). AOI: lon/lat box [−97.14, 18.80, −97.06, 18.87]; area 65.3 km² (UTM 14N; 65.3 km² geodesic); raster 784 × 835 px at 10 m.</p>
+    <p><span class="es">Evidencia:</span><span class="en">Evidence:</span> <code>outputs/manifests/scene_metadata_baseline.json</code>, <code>config/aoi.geojson</code>.</p>
+  </div></details>
+  <p class="langtag"><span class="es">Estado: reproducido internamente · pruebas automatizadas pasadas · revisión externa pendiente.</span><span class="en">Status: reproduced internally · automated tests passed · external review pending.</span></p>
+</section>
+
+<section class="view" id="v2">
+  <h2 class="es">2. De imagen a dato</h2><h2 class="en">2. From image to data</h2>
+  <p class="tech-sub"><span class="es">Las decisiones que intervienen antes de obtener un resultado.</span><span class="en">The decisions taken before a result emerges.</span></p>
+  <p class="es">Entre la imagen original y los números que aparecen en un análisis hay varios pasos. Primero se busca una escena adecuada; después se leen sus valores, se decide qué píxeles se pueden utilizar, se calcula un índice y, finalmente, se agrupa la información para observarla a distintas escalas.</p>
+  <p class="en">Between the original image and the numbers that appear in an analysis there are several steps. First the procedure finds a suitable scene; then it reads the values, decides which pixels can be used, computes an index and, finally, groups the information to view it at different scales.</p>
+  <p class="es">En este recorrido se tomaron las siguientes decisiones:</p>
+  <p class="en">Along the way, the following decisions were made:</p>
+  <ul class="es" style="margin:0 0 14px 22px">
+    <li><strong>Buscar una escena:</strong> se consulta un catálogo abierto mediante STAC (Earth Search) y se filtra por fecha, tesela y nubosidad.</li>
+    <li><strong>Leer la reflectancia:</strong> los datos se reciben como valores enteros y se aplica la transformación DN × 1e-4.</li>
+    <li><strong>Identificar píxeles utilizables:</strong> se recurre a la capa de clasificación de escena (SCL), que permite reconocer nubes, sombras y otras condiciones que impiden utilizar determinados píxeles. En este análisis se excluyen las clases [2, 3, 8, 9, 10].</li>
+    <li><strong>Calcular el NDVI:</strong> se utiliza la diferencia normalizada entre el infrarrojo cercano y el rojo: (infrarrojo cercano − rojo) / (infrarrojo cercano + rojo). Es un índice relacionado con la vegetación, no una identificación de cultivos.</li>
+    <li><strong>Cambiar la escala:</strong> los píxeles de 10 m se agrupan en celdas de 30 m o 300 m para examinar cómo cambia el resultado.</li>
+  </ul>
+  <ul class="en" style="margin:0 0 14px 22px">
+    <li><strong>Find a scene:</strong> an open catalogue is queried via STAC (Earth Search) and filtered by date, tile and cloudiness.</li>
+    <li><strong>Read reflectance:</strong> data arrive as integer values and the DN × 1e-4 transform is applied.</li>
+    <li><strong>Identify usable pixels:</strong> the Scene Classification Layer (SCL) is used to flag clouds, shadows and other conditions that make certain pixels unusable. Classes [2, 3, 8, 9, 10] are excluded in this analysis.</li>
+    <li><strong>Compute NDVI:</strong> the normalised difference between near infrared and red: (near infrared − red) / (near infrared + red). It is a vegetation-related index, not an identification of crops.</li>
+    <li><strong>Change the scale:</strong> 10 m pixels are grouped into 30 m or 300 m cells to examine how the result changes.</li>
+  </ul>
+  <h3 class="es">Una decisión de metadatos que cambió el resultado</h3><h3 class="en">A metadata decision that changed the result</h3>
+  <p class="es">Durante el análisis se detectó una discrepancia entre los metadatos del catálogo y los del propio archivo. El catálogo declara un offset de reflectancia de −0.1 que, según la revisión de esta colección, ya no corresponde aplicar. Utilizarlo produce valores de cobertura muy distintos, entre 82 % y 93 %.</p>
+  <p class="en">During the analysis, a discrepancy was detected between the catalogue metadata and the file's own metadata. The catalogue declares a reflectance offset of −0.1 which, according to the revision of this collection, should no longer be applied. Using it produces very different cover values, between 82 % and 93 %.</p>
+  <p class="es">La transformación utilizada finalmente es DN × 1e-4, de acuerdo con los metadatos del asset y no con el offset obsoleto del ítem del catálogo.</p>
+  <p class="en">The transform finally used is DN × 1e-4, following the asset metadata rather than the catalogue item's stale offset.</p>
+  <p class="es">Hay un detalle que es importante resaltar: el NDVI es invariante ante un cambio común de escala multiplicativa. Por eso, este índice puede permanecer aparentemente estable incluso cuando se introduce un error en la lectura de la reflectancia. Esa diferencia entre lo que parece funcionar y lo que realmente se ha procesado es una de las razones por las que este observatorio documenta estas decisiones.</p>
+  <p class="en">There is a detail that is important to highlight: NDVI is invariant under a common multiplicative change of scale. That is why this index can remain apparently stable even when an error is introduced in reading the reflectance. That gap between what seems to work and what was actually processed is one of the reasons this observatory documents these decisions.</p>
+  <div class="tell">
+    <div><h3 class="es">Qué podemos aprender de este recorrido</h3><h3 class="en">What we can learn from this journey</h3>
+      <p class="es">El resultado no aparece directamente en la imagen. Depende de cómo se seleccionan, leen y transforman los datos.</p>
+      <p class="en">The result is not sitting in the image. It depends on how the data are selected, read and transformed.</p></div>
+    <div class="no"><h3 class="es">Qué sigue abierto</h3><h3 class="en">What remains open</h3>
+      <p class="es">Documentar las decisiones no significa que sean las únicas posibles ni que sean necesariamente las mejores. Otros criterios de selección o procesamiento pueden producir resultados distintos. La siguiente sección examina precisamente uno de esos cambios: la escala.</p>
+      <p class="en">Documenting the decisions does not mean they are the only possible ones, or necessarily the best. Other selection or processing criteria can produce different results. The next section examines precisely one of those changes: scale.</p></div>
+  </div>
+  <p class="langtag"><span class="es">Estado: reproducido internamente · pruebas automatizadas pasadas.</span><span class="en">Status: reproduced internally · automated tests passed.</span></p>
+</section>
+
+<section class="view" id="v3">
+  <h2 class="es">3. Cuando la escala cambia el cuadro</h2><h2 class="en">3. When scale changes the picture</h2>
+  <p class="tech-sub"><span class="es">Experimento 1 — sensibilidad espacial de las afirmaciones.</span><span class="en">Experiment 1 — spatial sensitivity of claims.</span></p>
+  <p class="es">Imaginemos que observamos el mismo paisaje con instrumentos que agrupan la información de maneras distintas. A medida que los píxeles se hacen más grandes, los detalles pequeños dejan de distinguirse y el resumen del territorio puede cambiar.</p>
+  <p class="en">Suppose we observe the same landscape with instruments that group information in different ways. As pixels grow larger, small details stop being distinguishable and the summary of the territory can change.</p>
+  <p class="es">Eso es lo que examina esta sección. El análisis parte de la misma escena y compara la cobertura estimada con píxeles de 10 m, celdas de 30 m y celdas de 300 m.</p>
+  <p class="en">That is what this section examines. Starting from the same scene, the analysis compares the estimated cover using 10 m pixels, 30 m cells and 300 m cells.</p>
+  <h3 class="es">¿Qué cambia al cambiar la escala?</h3><h3 class="en">What changes when the scale changes?</h3>
+  <table>
+<tr><th class="es">Resolución</th><th class="en">Resolution</th><th class="es">Cobertura vegetal (NDVI ≥ 0.40)</th><th class="en">Vegetation cover (NDVI ≥ 0.40)</th><th class="es">Denominador</th><th class="en">Denominator</th></tr>
+<tr><td>10 m</td><td>68.6 %</td><td>636,560 <span class="es">píxeles finos evaluables</span><span class="en">evaluable fine pixels</span></td></tr>
+<tr><td>30 m</td><td>68.7 %</td><td>70,583 <span class="es">celdas evaluables</span><span class="en">evaluable cells</span></td></tr>
+<tr><td>300 m</td><td>71.4 % <span class="es">(Procedimiento A)</span><span class="en">(Procedure A)</span></td><td>695 <span class="es">celdas evaluables</span><span class="en">evaluable cells</span></td></tr>
+<tr><td>300 m <span class="es">(Procedimiento B)</span><span class="en">(Procedure B)</span></td><td>74.6 %</td><td><span class="es">las mismas 695 celdas</span><span class="en">the same 695 cells</span></td></tr>
+</table>
+  <figure>
+    <img src="assets/disagreement_map.png" alt="Mapa de desacuerdo entre las representaciones de 10 m y 300 m / Disagreement map between the 10 m and 300 m representations" data-alt-es="Mapa de desacuerdo: celdas de 300 m cuya categoría cambia respecto a la vista de 10 m" data-alt-en="Disagreement map: 300 m cells whose category changes relative to the 10 m view">
+    <figcaption class="es"><strong>Imagen:</strong> mapa de desacuerdo entre las representaciones de 10 m y 300 m.</figcaption>
+    <figcaption class="en"><strong>Image:</strong> disagreement map between the 10 m and 300 m representations.</figcaption>
+  </figure>
+  <p class="es">Al comparar las representaciones de 10 m y 300 m, el análisis encontró un desacuerdo bruto del 17.4 % de las celdas (IC95 [16.0, 18.6]). Es decir, una parte de las celdas cambia de categoría cuando se pasa de una representación a otra. Este desacuerdo no debe confundirse con un error de clasificación: describe diferencias entre dos formas de representar y resumir el mismo paisaje.</p>
+  <p class="en">Comparing the 10 m and 300 m representations, the analysis finds a gross disagreement of 17.4 % of cells (95% CI [16.0, 18.6]). In other words, some cells change category when moving from one representation to the other. This disagreement should not be mistaken for classification error: it describes differences between two ways of representing and summarising the same landscape.</p>
+  <p class="es">Para comparar las coberturas de manera más consistente, el análisis calcula también una diferencia neta de escala de 3.3 puntos porcentuales (IC95 [1.5, 5.1]). Esta estimación utiliza un soporte espacial común y mantiene la misma extensión para ambas representaciones. El intervalo se obtuvo mediante bootstrap por bloques, con 2,000 réplicas y semilla 42.</p>
+  <p class="en">To compare the coverages more consistently, the analysis also computes a net scale difference of 3.3 percentage points (95% CI [1.5, 5.1]). This estimate uses a common spatial support and holds the extent constant across both representations. The interval was obtained by block bootstrap, with 2,000 replicates and seed 42.</p>
+  <p class="es"></p>
+  <p class="en"></p>
+  <h3 class="es">El umbral también importa</h3><h3 class="en">The threshold matters too</h3>
+  <figure>
+    <img src="assets/fig1_threshold_sweep.png" alt="Barrido del umbral NDVI comparando las proporciones clasificadas como vegetación a 10 m y 300 m / NDVI threshold sweep comparing the shares classified as vegetation at 10 m and 300 m" data-alt-es="Gráfica del barrido de umbral: cobertura a 10 m y 300 m para umbrales de 0.25 a 0.55" data-alt-en="Threshold sweep chart: cover at 10 m and 300 m for thresholds 0.25 to 0.55">
+    <figcaption class="es"><strong>Imagen:</strong> barrido del umbral NDVI, comparando las proporciones clasificadas como vegetación a 10 m y 300 m.</figcaption>
+    <figcaption class="en"><strong>Image:</strong> NDVI threshold sweep, comparing the shares classified as vegetation at 10 m and 300 m.</figcaption>
+  </figure>
+  <p class="es">La diferencia entre escalas no permanece constante cuando se modifica el umbral de NDVI. Su magnitud cambia e incluso cambia de signo entre 0.45 y 0.50.</p>
+  <p class="en">The difference between scales does not stay constant as the NDVI threshold varies. Its magnitude changes, and it even changes sign between 0.45 and 0.50.</p>
+  <p class="es">El umbral de 0.40 se utiliza como referencia ilustrativa y pre-registrada. Estos resultados no representan una medida de precisión de clasificación, porque el proyecto no cuenta con una validación de campo que permita establecerla.</p>
+  <p class="en">The 0.40 threshold serves as an illustrative, pre-registered reference. These results are not a measure of classification accuracy, because the project has no field validation with which to establish one.</p>
+  <div class="tell">
+    <div><h3 class="es">Qué nos muestra el experimento</h3><h3 class="en">What the experiment shows</h3>
+      <p class="es">Un indicador puede cambiar aunque el paisaje observado sea el mismo. En este caso, lo que cambia es la forma de agrupar y representar la información. Por eso, cualquier afirmación basada en estos porcentajes necesita indicar la escala y el denominador utilizados.</p>
+      <p class="en">An indicator can change even though the observed landscape is the same. What changes here is how the information is grouped and represented. That is why any claim based on these percentages must state the scale and denominator used.</p></div>
+    <div class="no"><h3 class="es">Qué no podemos concluir</h3><h3 class="en">What we cannot conclude</h3>
+      <p class="es">Estos resultados no permiten identificar prácticas de milpa, especies de cultivo, manejo de parcelas ni formas de tenencia de la tierra. Tampoco sustituyen una validación de campo.</p>
+      <p class="en">These results cannot identify milpa practices, crop species, field management or land tenure. Nor do they substitute for field validation.</p></div>
+  </div>
+  <details><summary class="es">Detalles del análisis</summary><summary class="en">Analysis details</summary><div class="inner">
+    <p class="es">Procedimiento A: promedio del NDVI fino dentro de celdas válidas. Procedimiento B: NDVI calculado a partir del promedio de reflectancia.</p>
+    <p class="en">Procedure A: mean of fine NDVI within valid cells. Procedure B: NDVI computed from the mean reflectance.</p>
+    <p class="es">Segunda escena, correspondiente a otra temporada: S2A_14QQF_20240716_0_L2A (2024-07-16, fracción válida 1.000). Diferencia neta: 2.6 pp; desacuerdo bruto: 18.2 %. Resultado preliminar, basado en un solo par de escenas (n=1).</p>
+    <p class="en">Second scene, from another season: S2A_14QQF_20240716_0_L2A (2024-07-16, valid fraction 1.000). Net difference: 2.6 pp; gross disagreement: 18.2 %. Preliminary result, based on a single scene pair (n=1).</p>
+    <p><span class="es">Evidencia:</span><span class="en">Evidence:</span> <code>outputs/scale_audit.json</code>, <code>outputs/bootstrap_ci_e1.json</code>, <code>outputs/scale_audit_second_season.json</code>, <code>outputs/reports/threshold_sweep.csv</code>.</p>
+  </div></details>
+  <p class="langtag"><span class="es">Estado: reproducido internamente · pruebas automatizadas pasadas · revisión externa pendiente · replicación independiente pendiente.</span><span class="en">Status: reproduced internally · automated tests passed · external review pending · independent replication pending.</span></p>
+</section>
+
+<section class="view" id="v4">
+  <h2 class="es">4. Cuando falta observación</h2><h2 class="en">4. When observations are missing</h2>
+  <p class="tech-sub"><span class="es">Experimento 2 — disponibilidad temporal.</span><span class="en">Experiment 2 — temporal availability.</span></p>
+  <p class="es">Observar un territorio no depende solamente de contar con un satélite. También hace falta que exista una adquisición para la fecha de interés y que la imagen tenga suficientes píxeles utilizables.</p>
+  <p class="en">Observing a territory does not depend on having a satellite alone. An acquisition also has to exist for the date of interest, and the image needs enough usable pixels.</p>
+  <p class="es">Son dos situaciones distintas. A veces no hay una imagen adquirida para determinado día. En otras ocasiones sí existe una adquisición, pero las nubes, las sombras u otras condiciones hacen que no se pueda utilizar una parte suficiente de ella.</p>
+  <p class="en">These are two different situations. Sometimes no image was acquired on a given day. Sometimes an acquisition does exist, but clouds, shadows or other conditions leave too little of it usable.</p>
+  <p class="es">Este experimento examina ambas situaciones a partir del inventario de Sentinel-2 correspondiente a 2025.</p>
+  <p class="en">This experiment examines both situations using the 2025 Sentinel-2 inventory.</p>
+  <figure>
+    <img src="assets/fig2_temporal_inventory.png" alt="Inventario temporal de 2025, con fechas de adquisición y proporción de píxeles válidos / 2025 temporal inventory, with acquisition dates and valid pixel fractions" data-alt-es="Gráfica del inventario temporal 2025: cada fecha con su fracción de píxeles válidos" data-alt-en="2025 temporal inventory chart: each date with its valid pixel fraction">
+    <figcaption class="es"><strong>Imagen:</strong> inventario temporal de 2025, con fechas de adquisición y proporción de píxeles válidos. El inventario reúne 88 fechas únicas y 176 ítems correspondientes a las dos teselas que cubren el área de estudio (14QPF y 14QQF).</figcaption>
+    <figcaption class="en"><strong>Image:</strong> 2025 temporal inventory, with acquisition dates and valid pixel fractions. The inventory holds 88 unique dates and 176 items across the two tiles covering the study area (14QPF and 14QQF).</figcaption>
+  </figure>
+  <h3 class="es">¿Cuántas ventanas de observación resultan utilizables?</h3><h3 class="en">How many observation windows turn out usable?</h3>
+  <p class="es">La tabla compara dos maneras de elegir imágenes cuando hay más de un ítem disponible para un mismo día. La primera utiliza la escena retenida según la política principal; la segunda toma el máximo de validez entre los ítems de ese día.</p>
+  <p class="en">The table compares two ways of choosing images when more than one item is available for the same day. The first uses the retained scene under the primary policy; the second takes the maximum validity among that day's items.</p>
+  <table>
+<tr><th class="es">Umbral de píxeles válidos</th><th class="en">Valid-pixel threshold</th><th class="es">Política primaria: escena retenida</th><th class="en">Primary policy: retained scene</th><th class="es">Política alternativa: máximo entre ítems</th><th class="en">Alternative policy: maximum across items</th></tr>
+<tr><td>70 %</td><td>4/26 <span class="es">ventanas calendario</span><span class="en">calendar windows</span> · 8/74 <span class="es">ventanas de 14 días</span><span class="en">14-day windows</span></td><td>2/26 · 4/74</td></tr>
+<tr><td>80 %</td><td>6/26 · <strong>14/74 (18.9 %)</strong></td><td>4/26 (15.4 %) · <strong>10/74 (13.5 %)</strong></td></tr>
+<tr><td>90 %</td><td>9/26 · 28/74</td><td>5/26 · 16/74</td></tr>
+</table>
+  <p class="es">Al umbral del 80 %, por ejemplo, la proporción de ventanas de 14 días que no alcanza el nivel de validez requerido va del 13.5 % al 18.9 %, dependiendo de la política utilizada para seleccionar las escenas.</p>
+  <p class="en">At the 80 % threshold, for example, the share of 14-day windows that fails to reach the required validity level runs from 13.5 % to 18.9 %, depending on the policy used to select scenes.</p>
+  <p class="es">Este rango no es un intervalo de confianza. Expresa la diferencia entre dos políticas de selección de imágenes aplicadas al mismo inventario.</p>
+  <p class="en">This range is not a confidence interval. It expresses the difference between two image-selection policies applied to the same inventory.</p>
+  <div class="tell">
+    <div><h3 class="es">Qué nos permite observar</h3><h3 class="en">What this lets us observe</h3>
+      <p class="es">El experimento permite estimar con qué frecuencia las imágenes disponibles no reúnen suficientes píxeles válidos para el análisis definido. Es una manera de describir las limitaciones de la observación instrumental.</p>
+      <p class="en">The experiment makes it possible to estimate how often the available images lack enough valid pixels for the defined analysis. It is a way of describing the limits of instrumental observation.</p></div>
+    <div class="no"><h3 class="es">Qué no podemos afirmar</h3><h3 class="en">What we cannot claim</h3>
+      <p class="es">No significa simplemente que «el satélite no vio el territorio». Tampoco permite inferir ciclos de cultivo o cambios fenológicos. Para llegar a esas conclusiones haría falta información adicional y referencias locales que permitieran interpretarlas.</p>
+      <p class="en">It does not simply mean "the satellite did not see the territory". Nor does it make it possible to infer crop cycles or phenological changes. Reaching those conclusions would require additional information and local references with which to interpret them.</p></div>
+  </div>
+  <p class="langtag"><span class="es">Estado: reproducido internamente · pruebas automatizadas pasadas · revisión externa pendiente.</span><span class="en">Status: reproduced internally · automated tests passed · external review pending.</span></p>
+</section>
+
+<section class="view" id="v5">
+  <h2 class="es">5. Lo que la IA ve, y lo que puede pasar por alto</h2><h2 class="en">5. What AI sees, and what it may miss</h2>
+  <p class="tech-sub"><span class="es">Exploración de interpretaciones mediadas por IA.</span><span class="en">Exploring AI-mediated interpretations.</span></p>
+  <p class="es">Una imagen satelital también puede convertirse en una descripción escrita. Los modelos de lenguaje con visión pueden identificar elementos, describir relaciones y proponer interpretaciones de lo que aparece en ella.</p>
+  <p class="en">A satellite image can also become a written description. Vision-language models can identify elements, describe relationships and propose interpretations of what appears in it.</p>
+  <p class="es">Pero ¿qué reconocen realmente? ¿Qué detalles pasan por alto? ¿En qué momento una descripción deja de apoyarse en la imagen y empieza a añadir algo que no podemos comprobar?</p>
+  <p class="en">But what do they actually recognise? Which details do they miss? At what point does a description stop relying on the image and start adding something we cannot verify?</p>
+  <p class="es">Para explorar estas preguntas preparé seis parches de 256 × 256 píxeles, extraídos de la escena principal. Cada archivo cuenta con una suma de verificación para identificarlo y mantener un registro de su procedencia.</p>
+  <p class="en">To explore these questions, I prepared six 256 × 256 pixel patches extracted from the main scene. Each file has a checksum to identify it and preserve a record of its provenance.</p>
+  <h3 class="es">Los seis parches</h3><h3 class="en">The six patches</h3>
+  <div class="grid-patches"><figure><img src="assets/patches/P1_high_claim.png" alt="Parche estandarizado P1 del área de estudio / Standardised patch P1 of the study area" data-alt-es="Parche estandarizado P1 en falso color (NIR en rojo)" data-alt-en="Standardised false-colour patch P1 (NIR as red)"><figcaption><strong>P1.</strong> <span class="es">Montaña con vegetación densa y corredor construido en la parte superior.</span><span class="en">Dense-vegetation mountain with built corridor at the top.</span><br><span class="langtag">SHA-256: <code>2251c7de8049</code></span></figcaption></figure><figure><img src="assets/patches/P2_low_claim.png" alt="Parche estandarizado P2 del área de estudio / Standardised patch P2 of the study area" data-alt-es="Parche estandarizado P2 en falso color (NIR en rojo)" data-alt-en="Standardised false-colour patch P2 (NIR as red)"><figcaption><strong>P2.</strong> <span class="es">Cuadrícula urbana densa, río serpenteante y ladera boscosa.</span><span class="en">Dense urban grid, winding river and wooded hillside.</span><br><span class="langtag">SHA-256: <code>12cc089a33e0</code></span></figcaption></figure><figure><img src="assets/patches/P3_high_disagreement.png" alt="Parche estandarizado P3 del área de estudio / Standardised patch P3 of the study area" data-alt-es="Parche estandarizado P3 en falso color (NIR en rojo)" data-alt-en="Standardised false-colour patch P3 (NIR as red)"><figcaption><strong>P3.</strong> <span class="es">Montañas abruptas, laderas rocosas y sombras profundas.</span><span class="en">Abrupt mountains, rocky slopes and deep shadows.</span><br><span class="langtag">SHA-256: <code>c827c600864c</code></span></figcaption></figure><figure><img src="assets/patches/P4_transitional.png" alt="Parche estandarizado P4 del área de estudio / Standardised patch P4 of the study area" data-alt-es="Parche estandarizado P4 en falso color (NIR en rojo)" data-alt-en="Standardised false-colour patch P4 (NIR as red)"><figcaption><strong>P4.</strong> <span class="es">Área urbana densa con corredores ribereños.</span><span class="en">Dense urban area with riparian corridors.</span><br><span class="langtag">SHA-256: <code>70e7db735e91</code></span></figcaption></figure><figure><img src="assets/patches/P5_cloud_edge.png" alt="Parche estandarizado P5 del área de estudio / Standardised patch P5 of the study area" data-alt-es="Parche estandarizado P5 en falso color (NIR en rojo)" data-alt-en="Standardised false-colour patch P5 (NIR as red)"><figcaption><strong>P5.</strong> <span class="es">Ladera con vegetación, borde construido y sombras del terreno.</span><span class="en">Vegetated hillside, built edge and terrain shadows.</span><br><span class="langtag">SHA-256: <code>70a0399dd849</code></span></figcaption></figure><figure><img src="assets/patches/P6_low_ndvi_soil.png" alt="Parche estandarizado P6 del área de estudio / Standardised patch P6 of the study area" data-alt-es="Parche estandarizado P6 en falso color (NIR en rojo)" data-alt-en="Standardised false-colour patch P6 (NIR as red)"><figcaption><strong>P6.</strong> <span class="es">Área urbana densa con un cauce sinuoso.</span><span class="en">Dense urban area with a sinuous channel.</span><br><span class="langtag">SHA-256: <code>d1428a0d8ab2</code></span></figcaption></figure></div>
+  <h3 class="es">Una primera exploración, todavía limitada</h3><h3 class="en">A first exploration, still limited</h3>
+  <p class="es">Realicé seis consultas a un modelo de lenguaje con capacidades de visión y recopilé sus respuestas. Después evalué las seis respuestas mediante una rúbrica de nueve categorías. La revisión estuvo a cargo de una sola persona.</p>
+  <p class="en">I submitted six queries to a vision-capable language model and collected its responses. I then evaluated the six responses using a nine-category rubric. The review was conducted by one person.</p>
+  <p class="es">Los resultados son exploratorios. La identidad y versión del modelo no quedaron determinadas, el procedimiento tuvo desviaciones y no se realizaron las consultas bajo las condiciones controladas previstas para la evaluación formal. Por tanto, estas respuestas no constituyen un benchmark ni permiten generalizar sobre el comportamiento de los modelos de visión.</p>
+  <p class="en">The results are exploratory. The model's identity and version were not determined, the procedure deviated from plan, and the queries were not run under the controlled conditions foreseen for the formal evaluation. These responses therefore do not constitute a benchmark and do not support generalisations about how vision models behave.</p>
+  <p class="es">En las seis respuestas no identifiqué contradicciones con elementos visibles en las imágenes ni omisiones que pudiera atribuir con seguridad a la propia imagen. Las respuestas terminaron solicitando metadatos adicionales. También aparecieron una o dos inferencias sobre relaciones entre imágenes que no estaban justificadas por cada parche de manera aislada.</p>
+  <p class="en">Across the six responses I found no contradictions with visible elements in the images, and no omissions I could confidently attribute to the image itself. The responses ended by asking for additional metadata. There were also one or two inferences about relationships between images that were not justified by each patch in isolation.</p>
+  <p class="es">Como las imágenes se habían compartido dentro de una misma conversación, no es posible determinar si esas inferencias estuvieron influidas por el contexto acumulado del chat. Es una posibilidad que la siguiente ronda deberá examinar con consultas aisladas y controles explícitos.</p>
+  <p class="en">Because the images were shared within a single conversation, it cannot be determined whether those inferences were influenced by the accumulated chat context. That is one possibility the next round must examine with isolated queries and explicit controls.</p>
+  <h3 class="es">Qué examinará la siguiente ronda</h3><h3 class="en">What the next round will examine</h3>
+  <p class="es">La evaluación formal está pendiente. El protocolo previsto contempla consultas mediante API, una versión de modelo fijada, 36 consultas por imagen aislada y diferentes revisores. La intención es observar con mayor cuidado las omisiones, las inferencias no respaldadas y la sensibilidad de las respuestas al idioma y a la formulación de las preguntas.</p>
+  <p class="en">The formal evaluation is pending. The planned protocol calls for API queries, a pinned model version, 36 isolated-image queries and different reviewers. The aim is to look more closely at omissions, unsupported inferences, and how responses vary with language and phrasing.</p>
+  <p class="es">Este módulo busca abrir preguntas sobre la interpretación automática de imágenes territoriales. No pretende evaluar toda la inteligencia artificial ni es indispensable para el funcionamiento del núcleo del observatorio.</p>
+  <p class="en">This module exists to open questions about the automatic interpretation of territorial images. It does not aim to evaluate AI as a whole, and it is not required for the observatory's core to function.</p>
+  <details><summary class="es">Detalles del material y del protocolo</summary><summary class="en">Material and protocol details</summary><div class="inner">
+    <p class="es">Parches en falso color NIR→rojo, con estiramiento percentil 2–98. Manifiesto con SHA-256: <code>multimodal/patch_manifest.json</code>.</p>
+    <p class="en">Patches in false colour NIR→red, with 2–98 percentile stretch. Checksummed manifest: <code>multimodal/patch_manifest.json</code>.</p>
+    <p class="es">Protocolo: tres plantillas de prompt × dos idiomas, rúbrica de nueve categorías y distinción entre omisiones fundamentadas en la imagen y omisiones de carácter situado. Anotaciones: <code>multimodal/annotations/annotations_v1.json</code>.</p>
+    <p class="en">Protocol: three prompt templates × two languages, a nine-category rubric, and a distinction between image-grounded and situated omissions. Annotations: <code>multimodal/annotations/annotations_v1.json</code>.</p>
+    <p><span class="es">Registros conformes al esquema:</span><span class="en">Schema-conformant records:</span> <code>manifests/ai_interpretation_records_exploratory.json</code>.</p>
+    <p class="es">Desviaciones de la exploración: seis respuestas en lugar de 36; idioma no controlado; conversación compartida; prompts fusionados; un solo revisor y ausencia de cálculo de concordancia entre evaluadores.</p>
+    <p class="en">Exploration deviations: six responses instead of 36; uncontrolled language; shared conversation; fused prompts; a single reviewer and no inter-rater agreement calculation.</p>
+  </div></details>
+  <p class="langtag"><span class="es">Estado: evidencia exploratoria · protocolo documentado · procedencia del modelo sin resolver · ronda formal pendiente.</span><span class="en">Status: exploratory evidence · documented protocol · model provenance unresolved · formal round pending.</span></p>
+</section>
+
+<section class="view" id="v6">
+  <h2 class="es">6. Evidencia, personas y preguntas</h2><h2 class="en">6. Evidence, people and questions</h2>
+  <p class="tech-sub"><span class="es">Cómo documentar lo que observamos y cómo convivir con lo que todavía no sabemos.</span><span class="en">How to document what we observe and how to live with what we do not yet know.</span></p>
+  <p class="es">A lo largo del proyecto, este observatorio ha seguido distintos pasos: observar una escena, transformar sus datos, calcular indicadores, comparar representaciones y explorar interpretaciones generadas por IA.</p>
+  <p class="en">Over the course of the project, this observatory has taken several steps: observing a scene, transforming its data, computing indicators, comparing representations and exploring AI-generated interpretations.</p>
+  <p class="es">Cada paso puede abrir nuevas preguntas. ¿De dónde viene un resultado? ¿Qué decisiones intervinieron en su cálculo? ¿Qué parte corresponde a la observación y cuál a una interpretación posterior?</p>
+  <p class="en">Each step can open new questions. Where does a result come from? Which decisions shaped its computation? What part is observation, and what part is later interpretation?</p>
+  <p class="es">Para empezar a responderlas, el observatorio utiliza tres esquemas formales: uno para los registros de evidencia, otro para las afirmaciones y un tercero para las interpretaciones generadas por IA. También incluye un grafo de procedencia basado en PROV-O.</p>
+  <p class="en">To start answering them, the observatory uses three formal schemas: one for evidence records, one for claims and one for AI-generated interpretations. It also includes a provenance graph based on PROV-O.</p>
+  <p class="es">Estas estructuras permiten documentar las relaciones entre los distintos elementos del análisis y ofrecen una base para examinar cómo se construyen las afirmaciones. Los esquemas han pasado por una meta-validación y se ha validado una instancia de ejemplo; esto no debe confundirse con una revisión independiente de todo el proceso.</p>
+  <p class="en">These structures document the relations between the elements of the analysis and offer a basis for examining how claims are built. The schemas have undergone meta-validation and an example instance has been validated; this should not be mistaken for an independent review of the whole process.</p>
+  <h3 class="es">Volver sobre una afirmación</h3><h3 class="en">Returning to a claim</h3>
+  <p class="es">Los resultados presentados incluyen información sobre su denominador, el umbral utilizado y su estado de evidencia. Así es posible volver al análisis que los produjo, revisar las decisiones tomadas y, cuando los materiales lo permiten, intentar reproducir el procedimiento.</p>
+  <p class="en">The results presented carry information about their denominator, the threshold used and their evidence status. That makes it possible to return to the analysis that produced them, revisit the decisions taken and, where the materials allow, attempt to reproduce the procedure.</p>
+  <p class="es">Una diferencia entre dos resultados no tiene por qué ser un error. Puede revelar que se utilizaron escalas, criterios o formas de procesamiento distintas. Lo importante es poder reconocer esas diferencias, entender de dónde vienen y decidir qué conclusiones permiten sostener.</p>
+  <p class="en">A difference between two results need not be an error. It may reveal that different scales, criteria or processing choices were used. What matters is being able to recognise those differences, understand where they come from, and decide what conclusions they can support.</p>
+  <h3 class="es">La conexión con The Milpa Network</h3><h3 class="en">The Milpa Network connection</h3>
+  <p class="es">En MozFest Barcelona 2026, <em>The Milpa Network</em> propuso una manera práctica de acercarse a las preguntas sobre cómo los sistemas de inteligencia artificial interpretan el mundo.</p>
+  <p class="en">At MozFest Barcelona 2026, <em>The Milpa Network</em> offered a practical way into the questions of how AI systems interpret the world.</p>
+  <p class="es">A través de una representación táctil de la milpa, construida con textiles y objetos, el taller permitió explorar cómo un modelo de lenguaje con visión puede describir algunos elementos, simplificar otros y pasar por alto relaciones que forman parte de una representación más amplia del territorio.</p>
+  <p class="en">Using a tactile representation of the milpa, built from textiles and objects, the workshop made it possible to explore how a vision-language model describes some elements, simplifies others, and overlooks relations that belong to a broader representation of the territory.</p>
+  <p class="es">De aquella experiencia recupero una secuencia de cuatro movimientos que también orienta este observatorio:</p>
+  <p class="en">From that experience, I draw a sequence of four movements that also guides this observatory:</p>
+  <ul class="es" style="margin:0 0 14px 22px">
+    <li><strong>Construir (Build):</strong> hacer visible y tangible aquello que se quiere observar antes de formular una afirmación.</li>
+    <li><strong>Conectar (Connect):</strong> poner en relación la evidencia, las mediciones y las interpretaciones, sin confundirlas.</li>
+    <li><strong>Interpretar (Interpret):</strong> abrir espacio para distintas lecturas, incluidas las que surgen de la experiencia situada, sin asumir que una respuesta automática es la única posible.</li>
+    <li><strong>Auditar (Audit):</strong> volver sobre lo que se dijo, reconocer lo que quedó fuera y documentar los desacuerdos.</li>
+  </ul>
+  <ul class="en" style="margin:0 0 14px 22px">
+    <li><strong>Build:</strong> making visible and tangible what is to be observed before a claim is made.</li>
+    <li><strong>Connect:</strong> relating evidence, measurements and interpretations without confusing them.</li>
+    <li><strong>Interpret:</strong> opening space for different readings, including those arising from situated experience, without assuming an automatic answer is the only one.</li>
+    <li><strong>Audit:</strong> returning to what was said, recognising what was left out, and documenting the disagreements.</li>
+  </ul>
+  <p class="es">El taller fue un antecedente importante para pensar esta metodología. El trabajo con una representación tangible de la milpa ayudó a plantear preguntas sobre lo que los modelos reconocen, lo que simplifican y lo que no alcanzan a expresar. El análisis satelital presentado aquí es una investigación distinta: sus resultados no fueron validados mediante aquel taller ni mediante observaciones de campo.</p>
+  <p class="en">The workshop was an important antecedent for thinking through this methodology. Working with a tactile representation of the milpa helped raise questions about what models recognise, what they simplify, and what they fail to express. The satellite analysis presented here is a different investigation: its results were not validated by that workshop, nor by field observations.</p>
+  <p class="es">También quiero distinguir entre aquella experiencia y el trabajo que todavía queda por construir. Este proyecto aún no ha incorporado observaciones situadas ni datos comunitarios. Si en una siguiente etapa se abre ese trabajo, deberá hacerse junto con las personas involucradas, acordando previamente cómo participar, cómo se utilizarían sus aportaciones, qué reconocimiento recibirían y qué condiciones permitirían mantener el control sobre ellas.</p>
+  <p class="en">I also want to distinguish that experience from work still to be built. This project has not yet incorporated situated observations or community data. If a next stage opens that work, it must be done with the people involved, agreeing in advance how participation works, how contributions would be used, what recognition they would receive, and what conditions would let them keep control over them.</p>
+</section>
+
+<section class="view" id="estado">
+
+  <h3 class="es">Atribución y términos de uso</h3><h3 class="en">Attribution and terms of use</h3>
+  <p class="es">Código, esquemas y documentación: licencia MIT.</p>
+  <p class="en">Code, schemas and documentation: MIT licence.</p>
+  <p class="es">Datos: contiene datos Copernicus Sentinel-2 modificados (2024–2025), obtenidos mediante Earth Search STAC. Se aplican los términos de Copernicus; consultar <code>DATA_TERMS.md</code>. Las imágenes derivadas conservan la atribución correspondiente a Copernicus.</p>
+  <p class="en">Data: contains modified Copernicus Sentinel-2 data (2024–2025), obtained via Earth Search STAC. Copernicus terms apply; see <code>DATA_TERMS.md</code>. Derived images retain the corresponding Copernicus attribution.</p>
+  <p class="es">Salidas de modelos externos: están sujetas a los términos de sus respectivos proveedores y se reproducen únicamente como material de investigación.</p>
+  <p class="en">External model outputs: subject to their respective providers' terms and reproduced solely as research material.</p>
+  <p class="es"></p>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="es"><a href="methodology.html">Metodología</a> · </p>
+    <p class="en"><a href="methodology.html">Methodology</a> · </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var btnEs = document.getElementById('btn-es');
+  var btnEn = document.getElementById('btn-en');
+  function setLang(lang) {
+    document.body.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang);
+    btnEs.setAttribute('aria-pressed', String(lang === 'es'));
+    btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+    var imgs = document.querySelectorAll('img[data-alt-es]');
+    for (var i = 0; i < imgs.length; i++) {
+      imgs[i].setAttribute('alt', imgs[i].getAttribute('data-alt-' + lang));
+    }
+  }
+  btnEs.addEventListener('click', function () { setLang('es'); });
+  btnEn.addEventListener('click', function () { setLang('en'); });
+})();
+</script>
+</body>
+</html>

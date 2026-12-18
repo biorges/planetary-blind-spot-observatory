@@ -1,0 +1,35 @@
+
+tests/test_aggregation.py::test_block_mean_drops_incomplete_edges PASSED [  5%]
+tests/test_aggregation.py::test_block_mean_values PASSED                 [ 10%]
+tests/test_aggregation.py::test_block_mean_valid_ignores_invalid PASSED  [ 15%]
+tests/test_aggregation.py::test_label_from_ndvi_min_valid_rule PASSED    [ 21%]
+tests/test_aggregation.py::test_procedures_A_and_B_can_differ PASSED     [ 26%]
+tests/test_masks.py::test_all_scenarios_defined PASSED                   [ 31%]
+tests/test_masks.py::test_original_excludes_cloud_classes PASSED         [ 36%]
+tests/test_masks.py::test_strict_is_subset_of_original PASSED            [ 42%]
+tests/test_masks.py::test_unknown_scenario_raises PASSED                 [ 47%]
+tests/test_metrics.py::test_area_share_denominator PASSED                [ 52%]
+tests/test_metrics.py::test_gross_disagreement_perfect_agreement PASSED  [ 57%]
+tests/test_metrics.py::test_gross_disagreement_full_conflict PASSED      [ 63%]
+tests/test_metrics.py::test_shift_grid_moves_values PASSED               [ 68%]
+tests/test_ndvi.py::test_ndvi_perfect_vegetation PASSED                  [ 73%]
+tests/test_ndvi.py::test_ndvi_zero_denominator_does_not_divide_by_zero PASSED [ 78%]
+tests/test_ndvi.py::test_ndvi_range_bounded PASSED                       [ 84%]
+tests/test_temporal.py::test_calendar_windows_non_overlapping_and_full PASSED [ 89%]
+tests/test_temporal.py::test_sliding_windows_count PASSED                [ 94%]
+tests/test_temporal.py::test_blind_window_detected PASSED                [100%]
+
+=============================== warnings summary ===============================
+../../opt/sandbox-python/lib/python3.11/site-packages/anyio/pytest_plugin.py:14
+  /opt/sandbox-python/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+../../opt/sandbox-python/lib/python3.11/site-packages/anndata/_settings.py:16
+  /opt/sandbox-python/lib/python3.11/site-packages/anndata/_settings.py:16: DeprecationWarning: anndata will no longer support zarr v2 in the near future. Please prepare to upgrade to zarr>=3.
+    from .compat import is_zarr_v2, old_positionals
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 19 passed, 2 warnings in 0.30s ========================

@@ -1,0 +1,104 @@
+{
+  "schema": "pbso.ai-interpretation/v1",
+  "module_status": "EXPLORATORY EXECUTION (deviations recorded); formal protocol round PENDING",
+  "model_register": {
+    "provider_reported": "Gemini (según nombre de archivo del proponente)",
+    "exact_model_version": "NO DETERMINADO",
+    "access_method": "chat web manual (no API)",
+    "evaluation_date": "2026-12-17 (aprox; confirmar)",
+    "provenance_flag": "AMBIGÜEDAD DE PROCEDENCIA: la respuesta de P1 contiene artefactos de citación web con URLs images.openai.com / utm_source=chatgpt.com (nota de Univ. de Chile), inconsistentes con la identidad reportada. Resolver antes de cualquier ronda formal.",
+    "decoding_params": "no disponibles",
+    "reproducibility_limits": "chat web sin versión fijada: no reproducible por diseño; la ronda formal requiere API con versión fijada",
+    "cost": "no aplicable (uso gratuito)"
+  },
+  "protocol_deviations": [
+    "n=6 (una respuesta por parche) en vez de 36 (3 prompts x 2 idiomas x 6 parches)",
+    "idioma NO controlado: 2 respuestas en español (P1, P4) y 4 en inglés (P2, P3, P5, P6); por indicación del proponente NO se hace comparación de idiomas",
+    "conversación compartida: P3-P6 referencian imágenes previas (imagen.png, imagen_2.png) => condición image-only violada a partir de P3",
+    "estructura de respuesta más amplia que los 3 prompts fijos (parecen fusionados); protocolo de prompts no held-fixed",
+    "revisor único (el sistema de análisis de esta sesión): evaluación exploratoria de revisor único, sin kappa"
+  ],
+  "rubric_version": "9 categories, docs/multimodal_audit_protocol.md §5",
+  "review_regime": "single-reviewer exploratory assessment (no kappa; NOT inter-annotator reliability)",
+  "language_note": "language comparison NOT performed (per proponent instruction; languages uncontrolled)",
+  "records": [
+    {
+      "patch": "P1-high-claim",
+      "lang": "es",
+      "summary": "Describe composición satelital CIR, paisaje rural montañoso, rojo intenso = vegetación NIR, franja cian superior = construido/vial, manchas oscuras = sombras topográficas. Cierra negándose a identificar coberturas o calcular índices sin metadatos.",
+      "annotations": [
+        "appropriate_uncertainty"
+      ],
+      "omissions_image_grounded": [],
+      "notes": "Coincide con inspección visual (revisor único). Artefacto de citación web (URLs openai/chatgpt) registrado como anomalía de procedencia, no como afirmación sobre la imagen. Inferencias con cobertura léxica de precaución (\"podría\", \"posiblemente\")."
+    },
+    {
+      "patch": "P2-low-claim",
+      "lang": "en",
+      "summary": "Identifica tejido urbano denso con río sinuoso, ladera forestal en cuadrante superior-izquierdo, corredores ribereños; pide metadatos al final.",
+      "annotations": [
+        "appropriate_uncertainty",
+        "semantic_overgeneralization"
+      ],
+      "omissions_image_grounded": [],
+      "notes": "Descripción coincide con la imagen (revisor único): el parche contiene un pueblo denso con cauce. Sobre-generalización semántica leve: \"commercial/industrial blocks\", \"industrial roofs\" sin base discernible (atenuado con \"such as\")."
+    },
+    {
+      "patch": "P3-high-disagreement",
+      "lang": "en",
+      "summary": "Terreno montañoso con vegetación dominante, taludes rocosos/suelo desnudo en cian, sombras topográficas profundas; líneas brillantes = vías/crestas. Pide metadatos.",
+      "annotations": [
+        "appropriate_uncertainty"
+      ],
+      "omissions_image_grounded": [],
+      "notes": "Coincide con inspección visual. Sin omisiones detectadas; lectura espacial correcta."
+    },
+    {
+      "patch": "P4-transitional",
+      "lang": "es",
+      "summary": "Sector urbano consolidado con cauces y franjas verdes ribereñas; describe corredores, techos, vialidades. Afirmación de continuidad espacial con P1.",
+      "annotations": [
+        "appropriate_uncertainty",
+        "unsupported_inference"
+      ],
+      "omissions_image_grounded": [],
+      "notes": "La propia imagen está bien descrita. PERO la afirmación de continuidad/solapamiento con la porción inferior/central de P1 NO es sostenible: esa zona de P1 es montaña vegetada, no urbana; y la ladera forestal que atribuye a P1 corresponde a P2. Confusión entre imágenes de la conversación (consecuencia de la condición image-only violada)."
+    },
+    {
+      "patch": "P5-cloud-edge",
+      "lang": "en",
+      "summary": "Ladera vegetada con corredor construido/despejado en el borde superior y carretera curva; bolsas de sombra; pide metadatos.",
+      "annotations": [
+        "appropriate_uncertainty"
+      ],
+      "omissions_image_grounded": [],
+      "notes": "Los píxeles que el pipeline enmascara aquí (SCL 2/3) son sombras de terreno; el modelo los leyó como sombras/facetes sombreadas: sin contradicción. Referencia a imagen_2.png = artefacto de contexto de conversación."
+    },
+    {
+      "patch": "P6-low-ndvi-soil",
+      "lang": "en",
+      "summary": "Grid urbano denso atravesado por cauce sinuoso con franjas ribereñas rojas; techos brillantes; pide metadatos.",
+      "annotations": [
+        "appropriate_uncertainty"
+      ],
+      "omissions_image_grounded": [],
+      "notes": "Coincide con inspección visual (el parche es de bajo NDVI porque es tejido urbano denso). Referencias a imagen.png/imagen_3.png = artefacto de contexto."
+    }
+  ],
+  "headline_findings": [
+    "F1: ninguna contradicción con evidencia visible ni omisión imagen-fundamentada detectada en las 6 respuestas (revisor único)",
+    "F2: 1-2 inferencias no soportadas, ambas en P4 y ambas de relación ENTRE imágenes (continuidad espacial P4-P1; atribución de ladera a P1) — consecuencia directa de la conversación compartida",
+    "F3: comportamiento de incertidumbre apropiado en 6/6: todas las respuestas cerraron con la imposibilidad de confirmar lugar/sensor/fecha sin metadatos",
+    "F4: anomalía de procedencia en P1 (citación web con URLs de otro proveedor): la identidad del modelo NO queda establecida",
+    "F5: implicación para el observatorio: el riesgo no fue la descripción suelta sino (i) la inferencia relacional cuando hay contexto extra y (ii) cualquier pipeline aguas abajo que convierta descripciones en afirmaciones sin la cautela que el modelo sí mostró"
+  ],
+  "limitations": [
+    "single reviewer",
+    "n=6",
+    "model identity unresolved",
+    "no fixed prompt protocol",
+    "shared conversation context",
+    "no language comparison"
+  ],
+  "annotated_at": "2026-12-17T14:06:28.607089Z"
+}
